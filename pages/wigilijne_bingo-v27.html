@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wigilijne Bingo psychologiczne</title>
+<meta name="description" content="Interaktywna lista mechanizmów manipulacji i asertywnych odpowiedzi przy wigilijnym stole.">
+<meta name="theme-color" content="#0f2a20">
+<style>
+:root{--bg:#0f2a20;--card:#173a2d;--wine:#7b1e34;--gold:#e5bd62;--ink:#f8f1df;--muted:#a3b8ae}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+main,header{max-width:680px;margin:auto;padding:10px 12px}
+header{position:sticky;top:0;background:var(--bg);z-index:2;padding-top:calc(10px + env(safe-area-inset-top));border-bottom:1px solid #ffffff1a}
+h1,h2,h3{font-family:Georgia,serif;color:var(--gold);margin:0 0 6px}
+h1{font-size:1.25rem;padding-right:86px;cursor:pointer;user-select:none}
+button,select,input{min-height:38px;font:inherit;border-radius:8px;border:1px solid var(--gold);background:var(--card);color:var(--ink);padding:4px 10px}
+button{cursor:pointer;transition:transform .12s,background .2s}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.38;cursor:not-allowed}
+.primary{background:var(--wine);width:100%;margin:6px 0;font-weight:600;min-height:42px}
+.ghost{background:transparent;border-color:#e5bd6266}
+#panic{position:absolute;right:12px;top:calc(8px + env(safe-area-inset-top));font-size:.82rem;padding:4px 10px;min-height:32px}
+progress{width:100%;height:8px;accent-color:var(--gold);margin:4px 0;display:block}
+#rank{font-size:.92rem;font-weight:600}
+#score{font-size:.8rem;color:var(--muted)}
+.search-row,.data-row{display:flex;gap:8px;margin:8px 0 6px}
+.data-row button{flex:1;min-height:36px;font-size:.86rem}
+.search-row input{flex:1;min-width:0;min-height:36px}
+nav{display:flex;gap:5px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 90%,transparent);mask-image:linear-gradient(to right,#000 90%,transparent)}
+nav::-webkit-scrollbar{display:none}
+nav button{white-space:nowrap;padding:4px 10px;min-height:30px;font-size:.82rem}
+nav .on{background:var(--gold);color:var(--bg);font-weight:600}
+.list-head,.tile{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.list-head{padding:4px 8px 6px;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;color:var(--gold);border-bottom:1px solid #e5bd6244;margin-bottom:4px}
+.tile{background:var(--card);border-radius:8px;margin:0 0 4px;padding:4px 8px;border:1px solid transparent;min-height:36px}
+.tile.hit{background:var(--wine);border-color:var(--gold)}
+.say{text-align:left;border:0;background:none;padding:2px 0;min-height:28px;font-size:.9rem;line-height:1.25;font-weight:500;color:var(--ink)}
+.col-cat{font-size:.78rem;color:var(--muted);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.hit .col-cat{color:var(--gold)}
+.col-act{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.ctrl{min-height:32px;min-width:30px;padding:0 6px;font-size:.82rem;border-radius:6px;line-height:1}
+.cnt{min-width:20px;text-align:center;font-size:.88rem;font-weight:600}
+.empty{text-align:center;color:var(--muted);padding:18px 12px;font-size:.9rem}
+dialog{background:var(--card);color:var(--ink);border:2px solid var(--gold);border-radius:14px;width:min(94vw,460px);max-height:90dvh;padding:16px;overflow-y:auto}
+dialog::backdrop{background:#000b}
+dialog p{margin:4px 0 10px;font-size:.92rem}
+.reply-btn{display:block;width:100%;text-align:left;margin:4px 0 10px;background:#0f2a2088;border-color:#e5bd6266;padding:8px 10px}
+.reply-btn small{display:block;color:var(--gold);margin-top:3px;font-size:.76rem}
+#card{width:100%;border-radius:10px;margin:6px 0;display:block}
+.hint{text-align:center;font-size:.78rem;color:var(--muted);margin:0 0 8px}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--gold);color:#1a1a1a;padding:8px 12px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;opacity:0;pointer-events:none;transition:.2s;z-index:10;box-shadow:0 6px 20px #0006;font-size:.88rem;font-weight:500}
+#toast.on{opacity:1;pointer-events:auto}
+#toast button{background:#1a1a1a;color:var(--gold);border:0;min-height:28px;padding:2px 10px;font-size:.8rem}
+#recipe{background:#fff;color:#222;min-height:100vh;padding:24px;font-family:Georgia,serif}
+#recipe h2{color:#222}
+#recipe button{background:#f3f3f3;color:#222;border-color:#bbb}
+.col-act .ctrl:first-child{min-width:128px;margin-right:4px}
+@media(max-width:520px){
+ .list-head,.tile{grid-template-columns:1fr auto}
+ .tile{row-gap:4px}
+ .tile .main{display:contents}
+ .tile .say{grid-column:1/-1}
+ .tile .form{grid-column:1;grid-row:2;align-self:end;margin:0}
+ .tile .col-act{grid-column:2;grid-row:2}
+ .col-cat,.head-cat{display:none}
+}
+.main{align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.form{margin:auto 0 0;font-size:.62rem;line-height:1.2;color:#f0a9a0}
+.main .form{margin-left:-4px}
+.reply-btn.r0{background:#1f5f99;border-color:#7fc0ff}
+.reply-btn.r1{background:#8a2f4f;border-color:#ff9dbb}
+.reply-btn.r2{background:#7a5a0a;border-color:#ffd35c}
+.reply-btn b{display:block;font-size:1.05rem;margin-bottom:3px}
+.reply-btn{min-height:76px;border-width:2px;margin:0 0 10px;padding:10px 12px}
+.reply-btn small.mark{font-size:.62rem;opacity:.75;margin-top:1px}
+.search-row{justify-content:flex-start;align-items:center;gap:6px;margin:4px 0}
+.search-row input{flex:0 0 clamp(96px,30%,200px);min-height:30px;font-size:.82rem;padding:2px 8px}
+.search-row nav{flex:1;min-width:0;gap:4px}
+.search-row nav button{min-height:26px;padding:2px 7px;font-size:.7rem}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+<h1 id="title" title="Dwuklik włącza tryb dyskretny">Wigilijne Bingo psychologiczne</h1>
+<button id="panic" aria-label="Tryb dyskretny">Przepis</button>
+<div id="rank" aria-live="polite"></div>
+<progress id="bar" max="100" value="0" aria-label="Poziom toksyczności wieczoru"></progress>
+<small id="score"></small>
+<div class="search-row">
+<input id="search" type="search" placeholder="Szukaj..." aria-label="Szukaj hasła">
+<nav id="filters" aria-label="Filtr kategorii"></nav>
+</div>
+
+</header>
+<main>
+<div class="list-head">
+<span>Wypowiedź</span>
+<span style="text-align:right">Akcja</span>
+</div>
+<div id="list"></div>
+<button class="primary" id="sum">Podsumuj Wigilię</button>
+<div class="data-row">
+<button id="exportJson" class="ghost" type="button">Eksportuj JSON</button>
+<button id="importJson" class="ghost" type="button">Importuj JSON</button>
+<input id="importFile" type="file" accept="application/json,.json" hidden>
+</div>
+<button id="reset" class="ghost" style="width:100%;min-height:38px">Resetuj dane</button>
+</main>
+</div>
+
+<section id="recipe" hidden>
+<h2>Barszcz czerwony</h2>
+<p>Składniki: 1 kg buraków, włoszczyzna, 2 l wody, 2 ząbki czosnku, liść laurowy, ziele angielskie, ocet lub sok z cytryny, sól, pieprz</p>
+<ol>
+<li>Ugotuj wywar z włoszczyzny (ok. 40 min)</li>
+<li>Dodaj starte buraki i przyprawy</li>
+<li>Gotuj na małym ogniu 30 min bez wrzenia</li>
+<li>Odcedź, zakwaś i dopraw</li>
+</ol>
+<button id="back">Wróć</button>
+</section>
+
+<dialog id="info"></dialog>
+<dialog id="report">
+<img id="card" alt="Raport z przetrwania">
+<p class="hint">Na telefonie przytrzymaj obrazek, aby zapisać</p>
+<button class="primary" id="share">Udostępnij / Pobierz PNG</button>
+<button class="primary" id="copy">Kopiuj tekst</button>
+<form method="dialog"><button class="ghost" style="width:100%;min-height:38px">Zamknij</button></form>
+</dialog>
+
+<div id="toast" role="status"><span id="toastMsg"></span><button id="undoBtn" hidden>Cofnij</button></div>
+
+<script>
+'use strict';
+/* ===== SSOT: treść ===== */
+const CONFIG={
+ points:10,
+ assertBonus:5,
+ cats:{
+  szantaz:{m:'Wbudowane poczucie winy'},
+  gas:{m:'Gaslighting emocjonalny'},
+  granice:{m:'Naruszenie granic'},
+  porown:{m:'Porównanie społeczne'},
+  zycie:{m:'Narzucanie norm'},
+  pol:{m:'Polaryzacja'},
+  bierna:{m:'Komunikacja nie wprost'}
+ },
+
+ items:[
+ ['zycie','Kiedy ślub?','','Kalendarz traktowany jak dobro wspólne','Czekam, aż ceny sal spadną poniżej inflacji','O ślubie nie rozmawiam, bo to moja prywatna decyzja, a nie temat do dyskusji przy stole. Proszę więcej o to nie pytać.','A którą rodzinną uroczystość wspominasz najlepiej, gdy nikt nie podpytywał jeszcze o plany na resztę życia?'],
+ ['zycie','Zegar biologiczny tyka','Presja czasu','Rodzina w roli budzika','Wyłączyłem drzemkę, ale dzięki za przypomnienie','Moje plany rozrodcze zależą wyłącznie ode mnie i nie życzę sobie presji czasu. Nie wracajmy do tego tematu.','A jak ty sam wykorzystujesz ten czas, który tak szybko ucieka, żeby nie patrzeć ciągle na cudze zegarki?'],
+ ['zycie','Za moich czasów miałam już dwoje','','Inna epoka, ten sam wyrzut','I zapewne mieszkanie za równowartość trzech pralek','Żyję w innych realiach i układam życie po swojemu, dlatego nie będę się z tego tłumaczyć','Jak wyglądały wtedy twoje pierwsze lata z dziećmi, zanim czasy przestały mieć cokolwiek wspólnego z obecnymi?'],
+ ['zycie','Kto ci na starość poda szklankę wody?','Straszenie samotnością','Dziecko jako zabezpieczenie','Roboty z Chin są już coraz tańsze, ogarnę','Nie strasz mnie samotnością, bo dzieci nie są polisą ubezpieczeniową i taki argument na mnie nie działa','A jakie masz dziś sprawdzone sposoby na spokojną starość, które nie opierają się na planowaniu cudzych rodzin?'],
+ ['zycie','Kiedy drugie, bo jedynak będzie samolubem?','Narzucanie modelu rodziny','Planowanie cudzej przyszłości','Na razie testujemy wersję beta, zanim przejdziemy do produkcji','Liczba dzieci to wyłącznie decyzja nasza jako rodziców, dlatego nie przyjmuję nacisków ani ocen','Jak układały się wtedy relacje w twoim domu z rodzeństwem, skoro tak dobrze zapamiętałaś model idealny?'],
+ ['zycie','Nie masz jeszcze mieszkania na własność?','Presja ekonomiczna','Ignorowanie realiów rynkowych','Mam na własność trzy aplikacje bankowe i zero nerwów','Moje finanse i decyzje mieszkaniowe są prywatne, bo sam ponoszę ich koszty i konsekwencje. Kończymy ten wątek.','A co najbardziej lubiłaś w swoim pierwszym mieszkaniu, poza zupełnie innymi cenami sprzed lat?'],
+ ['zycie','Zwierzę to nie dziecko','Gaslighting dotyczący więzi','Porównywanie relacji bez potrzeby','Zgadza się, pies nie wymaga korepetycji z matematyki','Nie porównuj i nie umniejszaj więzi, które są dla mnie ważne, bo masz prawo do własnego zdania, ale nie do oceny mojego','Czy w twoim domu rodzinnym były kiedyś zwierzęta, które potrafiły okazać więcej taktu niż niektórzy goście?'],
+ ['zycie','W tym wieku to już trzeba się ustatkować','Narzucanie norm','Definiowanie sukcesu jedną miarą','Ustatkowałem się, bo regularnie płacę za subskrypcje','Nie ty definiujesz, jak ma wyglądać moje dorosłe życie, więc proszę powstrzymać się od pouczeń','A co tobie dzisiaj daje największy spokój, poza sprawdzaniem, czy inni żyją według jednego scenariusza?'],
+ ['zycie','A prawo jazdy to kiedy zrobisz?','Narzucanie norm','Założenie jednego słusznego standardu','Kiedy tylko przejdzie mi sympatia do komunikacji miejskiej','Prawo jazdy zrobię wtedy, gdy sam uznam to za potrzebne, dlatego proszę mnie nie naciskać','Pamiętasz swoje pierwsze samodzielne kilometry, zanim pojawiła się potrzeba kontrolowania cudzego transportu?'],
+ ['porown','Ile zarabiasz?','Naruszenie prywatności','Rozliczenie podatkowe przy karpiu','Tyle, że nie sprawdzam ceny masła, prawie','Nie podaję wysokości zarobków, ponieważ to poufna informacja i nie służy do rozmów przy stole','A co w twojej własnej pracy daje ci dziś tyle satysfakcji, że nie trzeba przeliczać jej na cudze pensje?'],
+ ['porown','Syn sąsiadki pracuje w IT i kupił mieszkanie','','Niedościgniony wzór z sąsiedztwa','Niesamowite, ten chłopak naprawdę nigdy nie śpi','Nie porównuj mnie z synem sąsiadki, bo każdy z nas ma inną drogę, inne zasoby i własne priorytety','Jak w ogóle układa się wam z sąsiadami, skoro tak dokładnie śledzicie ich sukcesy i metraż?'],
+ ['porown','Kuzynka już jest kierowniczką','','Coroczny ranking wnuków','Świetnie, przekażę jej moje kondolencje z powodu nadgodzin','Nie porównuj mnie z kuzynką, ponieważ jej kariera nie jest miarą mojej wartości ani moich planów','Dawno jej nie widziałem, jak ona znajduje jeszcze czas na odpoczynek przy tym całym rodzinnym rankingu?'],
+ ['porown','Kiedy znajdziesz porządną pracę?','Deprecjonowanie osiągnięć','Praca traktowana jak hobby','Jak tylko przestaną mi płacić za tę nieporządną','Nie deprecjonuj mojej pracy, bo to ona pozwala mi się utrzymać i spełnia moje obecne potrzeby','A jaka praca dała tobie osobiście tyle satysfakcji, że nigdy nie przyszło ci do głowy oceniać cudzej?'],
+ ['porown','Inni w twoim wieku już dawno mają dom','','Pomijanie kontekstu życiowego','Znam też takich, którzy mają tylko kredyt na 30 lat','Nie porównuj mojego życia z cudzym, gdyż nie znasz ich zobowiązań ani mojego planu finansowego','Co najbardziej cenisz we własnym domu, poza tym, jak świetnie wypada na tle cudzych planów?'],
+ ['porown','Twój brat nigdy nie sprawiał takich problemów','Porównanie w rodzinie','Etykietowanie dzieci w roli rywali','Ktoś w rodzinie musi dbać o różnorodność','Przestań porównywać mnie z bratem, ponieważ takie zestawienia tylko psują relacje i nie wnoszą nic dobrego','Jakie nasze wspólne święta z dzieciństwa wspominasz najcieplej, kiedy jeszcze nie porównywano nas na punkty?'],
+ ['porown','Sąsiad wyjechał na święta za granicę','Porównanie społeczne','Budowanie presji konsumpcyjnej','Mądra decyzja, ominęła go dyskusja o polityce','Nie oceniaj naszych świąt przez pryzmat cudzych wyjazdów, bo każdy spędza je tak, jak chce i może','Gdybyście mogli wyjechać na święta gdziekolwiek, czy nadal najważniejsze byłoby to, co robią sąsiedzi?'],
+ ['porown','Ile zapłaciłeś za ten telefon?','Naruszenie prywatności','Audyt wydatków przy kolacji','Tyle, że teraz służy głównie do sprawdzania memów','Nie rozliczam się z moich wydatków przy stole, ponieważ zarządzam własnym budżetem samodzielnie','Chcesz zobaczyć zdjęcia, jakie nim zrobiłem, zamiast sprawdzać jego pozycję w domowym budżecie?'],
+ ['porown','Koleżanka ze szkoły ma już trójkę dzieci','','Ranking towarzyski bez pytania','Podziwiam, ja ledwo ogarniam dwa kwiatki doniczkowe','Nie ścigam się z nikim na liczbę dzieci, bo to zbyt poważna decyzja, by podejmować ją pod wpływem porównań','Z kim ze swoich szkolnych lat sama masz jeszcze kontakt, jeśli nie liczyć sprawdzania cudzej listy osiągnięć?'],
+ ['granice','Przytyło ci się','Komentowanie ciała','Ocena sylwetki bez pytania','Zbieram zapasy na trudne czasy','Nie komentuj mojego ciała, ponieważ nie proszę cię o ocenę i takie uwagi są nieuprzejme','A jak ty się ostatnio czujesz, poza tą niegasnącą troską o proporcje innych przy stole?'],
+ ['granice','Zmizerniałaś, ty coś jesz?','Komentowanie ciała','Zawsze za dużo albo za mało','Ostatnio żywię się głównie powietrzem i dobrą energią','Mój wygląd i sposób odżywiania nie podlegają publicznej dyskusji, dlatego proszę nie wracać do tego tematu','A jak ty sama odpoczywasz po przygotowaniach, żeby mieć siłę na tak uważną ocenę cudzego wyglądu?'],
+ ['granice','Jedz, specjalnie robiłam','Przymus jedzenia','Posiłek jako test lojalności','Jeśli zjem jeszcze jednego uszka, stracę przytomność','Doceniam wysiłek, ale nie zjem więcej, ponieważ sam decyduję o swoim apetycie i granicy sytości','Opowiedz lepiej, od kogo nauczyłaś się tego przepisu, skoro tak bardzo zależy ci na docenieniu włożonej pracy?'],
+ ['granice','Co to za fryzura?','Niechciana ocena','Krytyka stylu przy stole','Artystyczny nieład, wersja świąteczna','Nie proszę o ocenę mojej fryzury, bo czuję się w niej dobrze i nie potrzebuję nieproszonych uwag','Jakie fryzury były modne, gdy miałaś tyle lat co ja i jeszcze nikt nie recenzował ich przy wigilii?'],
+ ['granice','Pokaż, z kim piszesz','Kontrola','Telefon jako dobro zbiorowe','Z własnym psychiatrą, pyta jak kolacja','Nie pokażę ci telefonu, ponieważ moja korespondencja jest prywatna i mam prawo ją chronić','Swoją drogą, pamiętasz, jak kiedyś pisało się listy zamiast sprawdzać, kto z kim wymienia wiadomości?'],
+ ['granice','Zdejmij ten sweter, wyglądasz w nim dziwnie','Niechciana ocena','Komentowanie ubioru bez prośby','To był mój jedyny czysty po praniu, doceniam odwagę','Nie przebiorę się, bo to mój strój i nie życzę sobie krytykowania tego, w czym przyszedłem','Wolisz w święta bardziej elegancki strój czy domowy luz, w którym nikt nie ocenia cudzych ubrań?'],
+ ['granice','Ciągle siedzisz w tym telefonie','Krytyka zachowania','Ocena nawyków przy stole','Szukam przepisu na cierpliwość','To mój telefon i sam decyduję, kiedy go odłożę, zwłaszcza gdy nie toczy się rozmowa, w której chcę uczestniczyć','O czym ciekawym ostatnio rozmawialiście, czego naprawdę nie chciało się przegapić z ekranem w dłoni?'],
+ ['granice','Na jakiej ty znowu diecie jesteś?','Komentowanie jedzenia','Kwestie zdrowotne jako temat publiczny','Na diecie cud, bo jak zjem trzeci kawałek sernika, to będzie cud','Nie komentuj tego, co jem, ponieważ moje nawyki żywieniowe i zdrowie to moja prywatna sprawa','Która potrawa wigilijna najbardziej kojarzy ci się z domem, skoro już tak dokładnie analizujemy talerze?'],
+ ['granice','Wypij jeden, ze mną się nie napijesz?','Przymus alkoholu','Relacja użyta jako dźwignia do wypicia','Dzisiaj trenuję trzeźwe myślenie, trudny przeciwnik','Nie piję alkoholu i nie potrzebuję się tłumaczyć, dlatego proszę mnie więcej nie namawiać','Za co w tym roku wznosimy toast kompotem, żeby każdy mógł cieszyć się nim bez zbędnej presji?'],
+ ['granice','Dlaczego nie przytulisz wujka?','Naruszenie granic fizycznych','Przymus bliskości dla cudzego komfortu','Wujek ma dziś u mnie strefę buforową','Nie przytulę, ponieważ nikt nie ma prawa wymuszać na mnie kontaktu fizycznego wbrew mojej woli','Wujku, przybijemy piątkę i opowiedz, co nowego słychać u ciebie od ostatnich świąt?'],
+ ['szantaz','Zjedz, bo mi przykro będzie','','Przerzucanie odpowiedzialności za nastrój','To ja zjem jutro, a dziś obie będziemy szczęśliwe','Nie zjem więcej, ponieważ nie biorę odpowiedzialności za twój nastrój w sytuacji, gdy jestem już syty','Widzę, ile serca w to włożyłaś, jak ci minęły przygotowania do tej kolacji?'],
+ ['szantaz','Tyle się narobiłam, a ty tak?','','Rachunek za trud płatny posłuszeństwem','Doceniam trud, ale faktura za emocje przyszła bez uprzedzenia','Dziękuję za kolację, jednak mój sprzeciw pozostaje aktualny, ponieważ praca w kuchni nie daje prawa do wymuszania uległości','Usiądź z nami i opowiedz, od której potrawy zaczęłaś dziś gotowanie, bo widać, że kosztowało cię ono sporo sił?'],
+ ['szantaz','Niedługo umrę i będziesz żałować','','Coroczny szantaż egzystencjalny','Spokojnie, jeszcze nam wszystkim sernik zjesz','Nie będę rozmawiać pod taką presją, bo wywoływanie strachu i winy nie jest uczciwym sposobem rozmowy','Skoro mowa o zdrowiu, jak się ostatnio czujesz na co dzień poza wigilijnym stołem?'],
+ ['szantaz','Po tym wszystkim, co dla ciebie zrobiliśmy','Dług wdzięczności','Wychowanie jako kredyt','Zapiszę w Excelu i sprawdzę saldo po kolacji','Wychowanie dziecka to obowiązek rodzica, a nie dług do spłacenia posłuszeństwem w dorosłym życiu','Które chwile z mojego dzieciństwa wspominasz najchętniej, jeśli nie liczyć tych do późniejszego rozliczenia?'],
+ ['szantaz','Powiedz tacie, żeby się do mnie odezwał','Triangulacja','Dziecko jako pośrednik','Niestety, zlikwidowałem dział poczty rodzinnej','Nie będę pośrednikiem w waszym konflikcie, ponieważ jesteście dorosłymi ludźmi i powinniście rozmawiać bezpośrednio','Kiedy ostatnio spędziliście we dwoje spokojny wieczór, który nie wymagał pośredników?'],
+ ['szantaz','Tylko z tobą mogę pogadać, z matką się nie da','Parentyfikacja','Obsadzanie dziecka w roli terapeuty','Moja stawka za terapię świąteczną jest podwójna','Nie będę słuchać skarg na mamę, ponieważ to sprawa między wami, a ja nie jestem twoim terapeutą','Jak minął ci ten tydzień poza domem, gdy można było po prostu porozmawiać o czymś lżejszym?'],
+ ['szantaz','Wychodzisz już? Rujnujesz nam święta','Wzbudzanie poczucia winy','Karanie za samodzielną decyzję','To niezła supermoc jak na jedną osobę','Wychodzę zgodnie ze swoim planem i nie biorę odpowiedzialności za atmosferę całego wieczoru','Jaki dzień po świętach pasuje wam na kolejne spotkanie, żeby nie trzeba było liczyć każdej minuty?'],
+ ['szantaz','Nie dzwonisz, to pewnie mnie już nie kochasz','Szantaż emocjonalny','Równanie braku kontaktu z brakiem uczuć','Skoro miłość mierzymy w minutach połączeń, sprawdzę abonament','Nie będziesz mierzyć mojej miłości liczbą telefonów, ponieważ dorosłe życie rządzi się różnym rytmem i obowiązkami','Który dzień tygodnia zwykle masz najspokojniejszy na dłuższą rozmowę bez liczenia połączeń?'],
+ ['szantaz','Jak tak możesz zostawiać rodzinę samą?','Wzbudzanie poczucia winy','Własne plany jako zdrada','Zostawiam was z półką pełną sernika, dacie radę','To moje przemyślane plany i ich nie zmienię, bo moja obecność nie jest obowiązkiem pod przymusem','Co jeszcze planujecie robić razem przez resztę wieczoru, kiedy każdy już zdąży zrealizować swoje plany?'],
+ ['szantaz','Dzieci przyjdą do babci, bo ona się zapłacze','Triangulacja','Używanie cudzych emocji do wymuszenia','W takim razie przygotuję duży zapas chusteczek','Nie używaj emocji babci jako narzędzia nacisku, ponieważ o planach moich dzieci decyduję samodzielnie','Co babcia ostatnio najbardziej lubi robić z wnukami, gdy dorośli nie dopisują do tego własnych warunków?'],
+ ['gas','Ja tylko żartuję, nie masz dystansu','','Żart, który bawi tylko autora','Widocznie mój dystans został jeszcze w pracy','To nie jest żart, jeśli bawi tylko ciebie, dlatego proszę zakończyć takie komentarze pod moim adresem','Kto ma w zanadrzu jakąś rodzinną anegdotę, z której naprawdę potrafią się śmiać wszyscy przy stole?'],
+ ['gas','Jesteś przewrażliwiony','','Kwestionowanie adekwatności reakcji','A ja myślę, że to ten obrus jest podejrzanie spięty','Nie mów mi, co wolno mi czuć, ponieważ moje emocje są adekwatną reakcją na to, jak się do mnie odzywasz','Zróbmy chwilę przerwy przy herbacie, bo spokój przyda się dziś wszystkim bez wyjątku?'],
+ ['gas','Wymyślasz, nie tak powiedziałem','Gaslighting','Zmienianie faktów na żywo','Mój mózg chyba pobrał wadliwą aktualizację','Nie wymyślam i dobrze pamiętam twoje słowa, dlatego nie zgadzam się na zmienianie przebiegu rozmowy','A pamiętasz, jak kiedyś przekręciliśmy nazwę potrawy w starym przepisie i każdy był pewien swojej wersji?'],
+ ['gas','Inni mają gorzej','Minimalizowanie','Gaslighting przez porównanie z cudzym cierpieniem','Racja, nie mogę się cieszyć, bo inni mają lepiej','Nie pomniejszaj tego, co przeżywam, ponieważ cudze problemy nie unieważniają moich doświadczeń','Co ostatnio przyniosło ci trochę codziennej ulgi, nawet jeśli nie było to największym problemem świata?'],
+ ['gas','Zawsze wszystko wyolbrzymiasz','Gaslighting','Podważanie wiarygodności emocji','A ty wszystko idealnie zmniejszasz do zera','Mówię o konkretnych faktach i zachowaniach, dlatego nie pozwolę zbywać mnie ogólnikiem o przesadzie','Jakie tematy z ostatniego roku sprawiły ci najwięcej radości, gdy można było je po prostu nazwać wprost?'],
+ ['gas','To było dawno, przestań w tym grzebać','Gaslighting','Zamykanie nierozwiązanych spraw','Archiwum rodzinne właśnie odmówiło dostępu','Dla mnie ta sprawa nie jest zamknięta i sam decyduję, kiedy oraz czy przestanę do niej wracać','A jakie stare rodzinne wspomnienie lubisz przywoływać najczęściej, skoro pamięć bywa tak wybiórcza?'],
+ ['gas','Nigdy czegoś takiego nie było','Gaslighting','Zaprzeczanie oczywistym wydarzeniom','Czyli znów trafiłem do alternatywnej rzeczywistości','To się wydarzyło i nie wmówisz mi, że było inaczej, ponieważ pamiętam te zdarzenia bardzo dokładnie','Kto pamięta, jak spędzaliśmy Wigilię dziesięć lat temu, zanim pojawiły się różne wersje tych samych zdarzeń?'],
+ ['gas','Sama sobie to wmawiasz','Gaslighting','Podważanie zdrowego rozsądku','Niezły talent mam do tej autohipnozy','Nie wmawiaj mi, co czuję i co słyszałam, bo ufam własnemu osądowi i swoim doświadczeniom','Kiedy ostatnio czytałaś lub oglądałaś coś, co tak cię wciągnęło, że nie trzeba było niczego sobie wmawiać?'],
+ ['gas','Po co się tak denerwujesz? Nic się nie stało','Minimalizowanie','Wmawianie spokoju w napięciu','Faktycznie, mój puls to tylko dekoracja świąteczna','Nie mów mi, że nic się nie stało, ponieważ przekroczyłeś moją granicę i mam pełne prawo reagować','Otwórzmy okno na minutę, bo świeże powietrze dobrze robi, gdy w pokoju robi się za gorąco'],
+ ['pol','Na kogo głosowałeś?','','Polityka w trakcie kolacji','Na partię pierogów z kapustą','Nie podaję swoich wyborów politycznych, bo głosowanie jest tajne i chcę zachować ten wieczór wolny od sporów','Opowiedz lepiej, co najważniejszego wydarzyło się u ciebie w tym roku poza wieczornymi wiadomościami?'],
+ ['pol','Dzisiejsza młodzież nic nie rozumie','Uogólnienie pokoleniowe','Zbiorowa ocena bez podstaw','Rozumiemy przynajmniej, jak wyłączyć głośny tryb w telefonie','Nie obrażaj mojego pokolenia ogólnikami, ponieważ ludzie w różnym wieku mają inne doświadczenia i wiedzę','Co w twojej młodości dorośli krytykowali najbardziej, zanim rola recenzenta przeszła dalej?'],
+ ['pol','W kościele cię dawno nie widzieli','Presja światopoglądowa','Kontrola praktyk religijnych','Monitoring parafialny widzę nadal działa bez zarzutu','Moja wiara i praktyki religijne to sprawa sumienia, dlatego nie będę się z nich nikomu tłumaczyć','Która świąteczna tradycja jest dla ciebie osobiście najważniejsza, kiedy nikt nie sprawdza listy obecności?'],
+ ['pol','To wszystko wina tamtej partii','Polaryzacja','Wciąganie w spór bez ucieczki','Pewnie też oni schowali ostatni kawałek makowca','Nie rozmawiam dziś o polityce, ponieważ takie spory nie rozwiązują problemów, a psują wspólny wieczór','A co poza wiadomościami i polityką dało ci ostatnio powód do zwykłego uśmiechu?'],
+ ['pol','W internecie cię tak nauczyli','Deprecjonowanie','Odrzucenie poglądów przez źródło','Oczywiście, od razu po kursie z gotowania wody','Myślę samodzielnie i korzystam z różnych źródeł, dlatego nie podważaj mojego rozumu takim komentarzem','Skoro mowa o czytaniu, po jaką książkę sięgnąłeś ostatnio poza krótkimi komentarzami w sieci?'],
+ ['pol','Za naszych czasów był porządek','Idealizacja przeszłości','Dyskusja bez argumentów','I kolejki po wszystko, naprawdę wzorowa organizacja','Nie zgadzam się na idealizowanie przeszłości jako argument przeciw teraźniejszości i nie będę o tym dyskutować','Za czym z tamtych lat tęsknisz najbardziej, kiedy już nie trzeba porównywać ich z dzisiejszym porządkiem?'],
+ ['pol','Wiadomo, jak jest na tym świecie','Sugerowanie tezy','Wciąganie w ogólnikową kłótnię','Dokładnie, czyli drogo i za mało wolnego','Nie wciągniesz mnie w ogólnikowe narzekanie, bo takie tezy nie wnoszą nic konkretnego do rozmowy','Jakie macie najbardziej konkretne plany na styczeń, zamiast omawiać cały świat naraz?'],
+ ['bierna','Ty zawsze masz ważniejsze sprawy','','Wyrzut sformułowany nie wprost','Tak, właśnie siedzę przy twoim stole i jem twój barszcz','Jeśli czegoś potrzebujesz, powiedz to wprost, ponieważ na aluzje i uogólnienia nie zamierzam odpowiadać','Na jaką wspólną aktywność masz ochotę po kolacji, skoro już udało się znaleźć na nią czas?'],
+ ['bierna','Siedź, sama zrobię jak zwykle','Męczeństwo','Odrzucenie pomocy połączone z wyrzutem','To ja przynajmniej popatrzę z odpowiednim szacunkiem','Nie przyjmuję tego wyrzutu, ponieważ oferowałem pomoc, a ty sama z niej rezygnujesz','Jak w ogóle udało ci się wszystko zdążyć na czas, skoro i tak robiłaś to zupełnie sama?'],
+ ['bierna','Ładny prezent, zeszłoroczny też się przyda','Ukryta krytyka','Komplement z aluzją','Świetnie, to za rok dostaniesz komplet','Daruj sobie złośliwe aluzje do prezentu, bo jeśli coś ci nie odpowiada, wolę usłyszeć to wprost','Jaki prezent w całym życiu ucieszył cię najbardziej, bez porównywania go z poprzednimi latami?'],
+ ['bierna','Fajnie, że w końcu znalazłeś czas','Pasywna agresja','Powitanie podszyte pretensją','Przesunąłem całe dwa spotkania z kanapą','Nie wypominaj mi braku czasu na progu, ponieważ staram się być tu w pełni i doceniajmy ten moment','Opowiedz spokojnie, co u ciebie słychać od ostatniego razu, gdy udało nam się spotkać?'],
+ ['bierna','Nic się nie stało, naprawdę','','Zaprzeczanie mimo widocznego napięcia','To najbardziej podejrzane nic w tym roku','Nie będę zgadywać, co masz na myśli, ponieważ dorosła rozmowa wymaga nazwania problemu wprost','Skoro już wszystko w porządku, jak minęła ci droga na dzisiejszą kolację?'],
+ ['bierna','Nie będę cię już męczyć swoją obecnością','Robienie z siebie ofiary','Wymuszanie zaprzeczeń','A przecież dopiero co usiedliśmy','Nie biorę odpowiedzialności za to, co sobie przypisujesz, bo nie mówiłem, że mi przeszkadzasz','Opowiedz raczej, jak minął ci ten ostatni tydzień, zanim zrobiło się tak uroczyście?'],
+ ['bierna','Wszyscy się tak starają, tylko nie ty','Uogólnienie','Wyrzut maskowany ogólnikiem','Ktoś musi dbać o równowagę w przyrodzie','Nie mów, że się nie staram, ponieważ takie uogólnienie jest niesprawiedliwe i nie wskazuje żadnego konkretu','Które zadanie przed świętami poszło wam w tym roku najsprawniej, gdy każdy robił swoje?'],
+ ['bierna','Dobra, rób jak chcesz, najwyżej pożałujesz','Zawoalowana groźba','Brak akceptacji ukryty pod zgodą','Obiecuję wysłać pocztówkę z tych żalów','Decyzja zapadła i nie strasz mnie konsekwencjami, bo sam biorę za nią pełną odpowiedzialność','A z jakiej dawnej decyzji cieszysz się dziś najbardziej, mimo że wtedy też nie brakowało ostrzeżeń?'],
+ ['zycie','A na emeryturę to już odkładasz?','Narzucanie norm','Planowanie dalekiej przyszłości bez prośby','Tak, w kuponach rabatowych do dyskontu','O moich oszczędnościach i planach emerytalnych nie rozmawiam, bo to moja prywatna strategia finansowa','O czym ty sama najbardziej marzysz na emeryturze, poza sprawdzaniem, ile odkładają inni?'],
+ ['zycie','Kiedy w końcu zrobisz jakiś kurs albo studia?','Presja rozwoju','Zakładanie, że obecne kompetencje są niewystarczające','Na razie kończę prestiżowy kurs przetrwania świąt','Nie ty ustalasz, czego i kiedy mam się uczyć, ponieważ sam decyduję o swoim rozwoju zawodowym','Czego sama chciałabyś się jeszcze kiedyś nauczyć, gdyby nie trzeba było zbierać kolejnych dyplomów?'],
+ ['zycie','Po co ci tyle hobby, dorośnij','Deprecjonowanie pasji','Ocenianie odpoczynku jako straty czasu','Zapisuję właśnie w kalendarzu, że od jutra zaczynam się nudzić','Nie rezygnuję z moich pasji i nie będę ich bronić, bo odpoczynek jest tak samo ważny jak praca','A co ciebie najbardziej odpręża po ciężkim dniu, jeśli nie liczyć oceniania cudzych pasji?'],
+ ['zycie','Trzeba było brać kredyt, jak były tanie','Krytyka wsteczna','Ocena decyzji z perspektywy czasu','Czekam jeszcze tylko na naprawę wehikułu czasu i lecę do banku','Nie rozliczaj mnie z dawnych decyzji po fakcie, ponieważ wtedy miałem inne informacje i inne możliwości','Z jakiej swojej decyzji życiowej jesteś najbardziej dumny, patrząc na nią z dzisiejszej perspektywy?'],
+ ['zycie','A nie boisz się tak samemu mieszkać?','Straszenie samotnością','Budowanie lęku pod pozorem troski','Najbardziej boję się tylko rachunku za prąd','Mieszkam tak, jak chcę i czuję się bezpiecznie, dlatego proszę nie wzbudzać we mnie lęku','A ty co najbardziej lubisz w mieszkaniu z innymi, skoro tak doceniasz pełny dom?'],
+ ['porown','A mój szef to w tym wieku miał już firmę','Porównanie społeczne','Pomijanie warunków startowych','A ja w jego wieku planuję mieć święty spokój','Nie porównuj mnie ze swoim szefem, ponieważ każdy startuje z innego miejsca i ma inne cele','Co w swojej pracy uważasz za największe osiągnięcie, niezależnie od tego, w jakim wieku je zdobyłeś?'],
+ ['porown','Zobacz, jak siostra świetnie gotuje','Porównanie w rodzinie','Kreowanie rywalizacji przy stole','Tak, ktoś w tej rodzinie musiał się poświęcić do kuchni','Nie rób z nas konkurentów, ponieważ każda osoba w rodzinie ma inne mocne strony','Która z dzisiejszych potraw udała się jej według ciebie najlepiej, bez robienia z kuchni zawodów?'],
+ ['porown','Ile dałeś za te buty?','Naruszenie prywatności','Wycenianie cudzych zakupów','Dwie stopy i odrobinę godności','Nie podam ceny, ponieważ to mój wydatek i nie zamierzam tłumaczyć się z niego przy stole','Kto ma ochotę rozchodzić wygodne buty na krótkim spacerze po kolacji, zamiast robić wycenę w sklepie?'],
+ ['porown','W twoim wieku to ja już nie miałem czasu na gry','Deprecjonowanie','Porównanie pokoleniowe bez kontekstu','Widzisz, jak dobrze umiem zarządzać czasem','Nie oceniaj tego, jak odpoczywam po pracy, bo każdy ma prawo do własnej formy relaksu','W co ty najbardziej lubiłeś grać jako dziecko, zanim zabrakło na to czasu?'],
+ ['porown','Sąsiad właśnie kupił nowe auto z salonu','Porównanie społeczne','Budowanie presji materialnej','Świetnie, będzie czym jeździć w korkach','Nie porównuj mojego statusu z sąsiadem, ponieważ jego zakupy nie wpływają na moje priorytety','Jaką podróż samochodem wspominasz do dziś najlepiej, niezależnie od rocznika w dowodzie rejestracyjnym?'],
+ ['granice','Czemu masz takie cienie pod oczami?','Komentowanie wyglądu','Uwaga o zmęczeniu jako ocena','To naturalny makijaż korporacyjny','Nie komentuj mojej twarzy przy wszystkich, bo jeśli się martwisz, zapytaj po prostu na osobności, jak się czuję','Jak tobie najlepiej udaje się porządnie wyspać przed świętami, żeby nie było tego widać po oczach?'],
+ ['granice','Nie garb się przy stole','Kontrola ciała','Korygowanie postawy dorosłego człowieka','To aerodynamika do szybszego jedzenia pierogów','Nie poprawiaj mojej postawy, ponieważ jestem osobą dorosłą i sam odpowiadam za swoje ciało','Czy te krzesła dobrze się u was sprawdzają na dłuższe siedzenie, skoro mowa o postawie przy stole?'],
+ ['granice','Kto ci pozwolił tu przestawiać?','Kontrola przestrzeni','Traktowanie gościa jak intruza','Złamałem protokół bezpieczeństwa zastawy, przepraszam','Nie mów do mnie takim tonem, ponieważ nie robię niczego złego i oczekuję normalnego szacunku','Jak zwykle ustawiacie zastawę na Wigilię, żeby każdy gość znał lokalny regulamin?'],
+ ['granice','A z kim ty się teraz spotykasz?','Naruszenie prywatności','Przesłuchanie z życia prywatnego','Z kurierem, bardzo regularna i udana relacja','Nie odpowiem na pytania o moje życie uczuciowe, ponieważ sam decyduję, kiedy i co ujawniam','A jak wy się w ogóle poznaliście, skoro już tak chętnie wspominamy historie związków?'],
+ ['granice','Zostaw ten laptop, dzisiaj są święta','Krytyka zachowania','Ocena bez znajomości powodu','Sprawdzam tylko, czy rynek nieruchomości już upadł','Skończę ważną rzecz i wtedy go odłożę, dlatego proszę nie pouczać mnie bez pytania o powód','W jaką grę planszową zagramy po kolacji, gdy już wszyscy odłożą swoje sprawy na bok?'],
+ ['szantaz','Jak nie przyjedziesz, to ja się obrażę','Szantaż emocjonalny','Stawianie warunku emocjonalnego','Daj znać, jak ci przejdzie, to wpadnę','Nie reaguję na szantaż obrazą, ponieważ przyjadę tylko wtedy, gdy sam podejmę taką decyzję','Które miesiące w roku najbardziej lubisz na rodzinne wizyty, kiedy nie towarzyszą im żadne warunki?'],
+ ['szantaz','Nikt mnie w tym domu nie docenia','Robienie z siebie ofiary','Wymuszanie pocieszenia uogólnieniem','Wręczymy ci dziś oficjalny puchar po barszczu','Nie przyjmuję ogólnego zarzutu, bo nie odpowiada on faktom i nie zamierzam pocieszać cię pod presją','Za co z tego roku jesteś sama z siebie najbardziej zadowolona, nie czekając na cudze pochwały?'],
+ ['szantaz','Zrób to dla świętego spokoju','Wymuszanie uległości','Przekładanie wygody grupy nad granice','Święty spokój jakoś dziwnie zawsze omija mnie','Nie zgadzam się na ustępstwo dla świętego spokoju, ponieważ nie będę kupować ciszy własnym kosztem','Która rzecz daje ci teraz największy spokój w domu, kiedy nikt nie musi niczego odpuszczać?'],
+ ['szantaz','A jak ja byłam chora, to kto się mną zajmował?','Dług wdzięczności','Wypominanie przeszłych zasług','Rządowy program wsparcia z 2012 roku?','Pomagam wtedy, kiedy chcę i mogę, a nie dlatego, że wypominasz mi przeszłość jako dług','Jak się teraz czujesz ze zdrowiem, skoro już wspomniałaś o tamtych czasach?'],
+ ['szantaz','Wszyscy już mają wnuki, tylko my nie','Wzbudzanie poczucia winy','Przenoszenie cudzych oczekiwań','Można wypożyczyć od sąsiadów na weekend','Nie będę mieć dzieci na niczyje życzenie, ponieważ to odpowiedzialność, którą ponoszę ja, a nie otoczenie','Czego najbardziej brakuje ci teraz w codzienności, poza tymi planami, które układają inni?'],
+ ['gas','Wcale cię nie krytykuję, tylko mówię prawdę','Racjonalizacja','Maskowanie ataku jako szczerości','Dzięki za bezpłatny audyt mojego życia','Nie prosiłem o taką prawdę i nie przyjmuję krytyki ukrytej pod pozorem szczerości, dlatego przestań','Powiedzmy sobie lepiej, co się komu w tym roku naprawdę udało, bez konieczności nazywania tego prawdą?'],
+ ['gas','Przecież wszyscy widzą, że przesadzasz','Gaslighting','Powoływanie się na nieistniejącą większość','A robiłeś już wśród wszystkich oficjalne głosowanie?','Nie zasłaniaj się wszystkimi, ponieważ mówisz wyłącznie za siebie, a ja mam prawo do własnej reakcji','Swoją drogą, kto kroi dzisiaj makowiec, żeby wszyscy mogli się w końcu w czymś zgodzić?'],
+ ['gas','Zawsze szukasz dziury w całym','Gaslighting','Etykietowanie zamiast rozmowy o problemie','Zawodowa czujność, czasem coś się znajdzie','Nie przyklejaj mi etykiet, ponieważ zwracam uwagę na konkretny problem, a ty zmieniasz temat na mój charakter','Skąd wzięła się ta nowa dekoracja na środku stołu, bo od razu przyciąga wzrok?'],
+ ['gas','To nie było nic wielkiego, zapomnij','Minimalizowanie','Wymuszanie wybaczenia bez rozmowy','Przycisk kasowania pamięci mam akurat w naprawie','To było dla mnie poważne i nie zamierzam udawać, że nic się nie stało, tylko dla twojej wygody','Kto ma ochotę na dokładkę pierogów albo herbaty, zanim zaczniemy kolejne podsumowania?'],
+ ['gas','Źle mnie zrozumiałeś, ja ci chcę pomóc','Gaslighting','Przerzucanie winy na odbiorcę','Następnym razem poproszę wersję z napisami','Zrozumiałem bardzo dobrze i nie zgadzam się na taką formę, nawet jeśli nazywasz ją pomocą','Jaka rada w życiu okazała się dla ciebie samego najbardziej przydatna, kiedy naprawdę o nią prosiłeś?'],
+ ['pol','Bo teraz w telewizji to same bzdury mówią','Polaryzacja','Wciąganie w ocenę mediów','Na szczęście w Wigilię jest jeszcze Kevin','Nie chcę rozmawiać o mediach i polityce, bo takie dyskusje nie służą temu wieczorowi','Jaki film obejrzałeś ostatnio z prawdziwą przyjemnością, nie przełączając na wiadomości?'],
+ ['pol','Te wszystkie nowe wynalazki tylko ludzi psują','Uogólnienie','Krytyka technologii dla zasady','Szczególnie pralka i ogrzewanie, straszna sprawa','Nie zamierzam się spierać o ogólne tezy o technologii, bo narzędzia zależą od tego, jak z nich korzystamy','Który wynalazek tobie osobiście najbardziej ułatwił życie, zanim zaczął psuć resztę świata?'],
+ ['pol','Ksiądz mówił w niedzielę, jak trzeba żyć','Presja światopoglądowa','Powoływanie się na autorytet zewnętrzny','Jak zacznie mi dokładać do czynszu, to chętnie posłucham','Ksiądz nie decyduje o moim życiu i ty również nie, dlatego nie powołuj się na cudzy autorytet','Jakie wartości są dla ciebie samego najważniejsze w rodzinie, niezależnie od niedzielnych ogłoszeń?'],
+ ['pol','Kiedyś ludzie się bardziej szanowali','Idealizacja przeszłości','Ocena współczesności bez faktów','Pewnie nie mieli jeszcze internetu do kłótni','Nie przyjmuję tak ogólnej oceny współczesnych ludzi, ponieważ w każdych czasach zdarzały się różne postawy','Kto okazał ci kiedyś szczególną życzliwość w czasach, które tak dobrze pamiętasz?'],
+ ['pol','Nie znasz się, bo nie żyłeś w tamtych czasach','Deprecjonowanie','Odbieranie prawa do opinii','A ty nie żyłeś w średniowieczu, a znasz historię','Nie odbieraj mi prawa głosu, ponieważ wiedzę można zdobywać także z faktów, źródeł i relacji','Jak tamte czasy zapamiętałeś z własnej codzienności, poza tym, jak się je dziś wspomina?'],
+ ['bierna','No dobrze, skoro nie masz czasu dla rodziny','Wyrzut nie wprost','Ironia zamiast prośby o obecność','Jestem tu tak fizycznie, że bardziej się nie da','Nie wzbudzaj we mnie poczucia winy ironią, ponieważ jestem tutaj i poświęcam wam ten wieczór','Jaki dzień po świętach pasuje ci najbardziej na wspólne spotkanie bez ironicznego liczenia minut?'],
+ ['bierna','Chyba muszę się przyzwyczaić, że jestem ostatnia','Robienie z siebie ofiary','Wymuszanie zapewnień o ważności','Nie ma takiego rankingu, ale możemy zrobić losowanie','Nie będę licytować, kto jest ważniejszy, ponieważ takie stwierdzenia nie prowadzą do żadnego rozwiązania','Usiądź obok mnie i opowiedz, jak ci minął ostatni tydzień, zanim wrócimy do kolejki po uwagę'],
+ ['bierna','Oczywiście, ty zawsze wiesz wszystko najlepiej','Sarkazm','Zamykanie dyskusji ironią','W końcu ktoś to oficjalnie przyznał','Skończ z ironią albo kończę rozmowę, ponieważ zasługuję na rzeczowy ton zamiast drwiny','Jak ty sam podszedłbyś do tej sprawy z własnego doświadczenia, gdyby zrezygnować z ironii?'],
+ ['bierna','Nie przejmuj się mną, poradzę sobie jakoś','Męczeństwo','Sygnalizowanie krzywdy bez prośby o pomoc','W takim razie kibicuję z bezpiecznej odległości','Nie będę zgadywać, czego potrzebujesz, więc jeśli chcesz pomocy, po prostu o nią poproś','Co byłoby teraz dla ciebie największym ułatwieniem, gdyby trzeba było wskazać jedną konkretną rzecz?'],
+ ['bierna','Przynajmniej się starałeś','Ukryta krytyka','Pozorny komplement z podtekstem','To najlepszy komplement, jaki dziś słyszałem','Daruj sobie takie pochwały z podtekstem, ponieważ nie brzmią szczerze i podważają mój wysiłek','Co według ciebie udało się dzisiaj najlepiej przy stole, tak zupełnie bez gwiazdki na końcu?'],
+ ['bierna','Zobaczymy, czy w ogóle przyjdziesz na następne święta','Zawoalowana groźba','Podważanie przyszłego kontaktu','Zapisuję wstępną rezerwację w kalendarzu','Nie groź mi brakiem kontaktu i nie wystawiaj obecności jako warunku, ponieważ to nie jest uczciwa rozmowa','Jakie macie wstępne pomysły na przyszłoroczne święta, skoro już wybiegamy myślą tak daleko?'],
+ ['bierna','Każdy ma swoje zasady, nawet jeśli są dziwne','Ukryta krytyka','Ocena odmienności jako wady','Świetnie, to moje przynajmniej się nie nudzą','Nie oceniaj moich zasad jako dziwnych, ponieważ mam prawo układać codzienne sprawy po swojemu','Która zasada z twojego domu rodzinnego została z tobą do dziś, mimo że mogłaby komuś wydać się dziwna?'],
+ ['bierna','Dobrze, już nic nie mówię, bo znowu się obrazisz','Pasywna agresja','Przerzucanie odpowiedzialności za napięcie','Doceniam tę chwilę świątecznej refleksji','Nie przyjmuję odpowiedzialności za twoje milczenie, ponieważ jasno nazwałem swoją granicę, a nie obraziłem się bez powodu','Skąd masz taką ładną świąteczną filiżankę, bo świetnie się sprawdza w chwilach ciszy?'],
+ ['zycie','A kiedy wreszcie będę mieć wnuki?','Presja czasu','Cudze marzenie staje się twoim terminem','Dopisałem to do listy życzeń, pod pozycją cud','Nie ustalam planów rodzicielskich pod twój kalendarz, ponieważ to moja odpowiedzialność i decyzja na całe życie','Które zabawy z naszego dzieciństwa wspominasz najlepiej, zanim zaczęło się planowanie kolejnych pokoleń?'],
+ ['zycie','Sama przyszłaś? Znowu?','Narzucanie norm','Przyjście w pojedynkę przedstawione jako porażka','Za to z pełnym kompletem apetytu','Mój status związku nie jest tematem do oceniania i nie życzę sobie komentarzy o tym, z kim przychodzę','Co u was słychać od naszego ostatniego spotkania, poza sprawdzaniem listy gości?'],
+ ['porown','Z takiego zawodu to się nie wyżyje','Deprecjonowanie osiągnięć','Wybór zawodowy zostaje przekreślony jednym zdaniem','Jak widać, jeszcze oddycham','Nie obrażaj mojej pracy i nie oceniaj jej z góry, ponieważ sam odpowiadam za swoje utrzymanie','Jak zmieniała się twoja praca na przestrzeni lat, skoro już mówimy o stabilnych wyborach?'],
+ ['porown','Siostra przynajmniej dzwoni co tydzień','Porównanie w rodzinie','Kontakt staje się konkursem między rodzeństwem','Ktoś musi trzymać wysoko statystyki','Nie porównuj mnie z siostrą, ponieważ każda z nas ma inny rytm dnia i inny sposób dbania o kontakt','Jaki dzień tygodnia jest dla ciebie najlepszy na spokojną rozmowę bez rodzinnego licznika?'],
+ ['porown','Córka Kowalskich już się doktoryzuje','Porównanie społeczne','Cudzy sukces służy jako zarzut','Wyślę im gratulacje','Nie jestem częścią tego rankingu i cudze stopnie naukowe nie mówią niczego o mojej wartości','Dawno nie słyszałem o Kowalskich, jak im się w ogóle układa poza tytułami naukowymi?'],
+ ['granice','Z taką cerą to idź do lekarza','Komentowanie wyglądu','Uwaga o wyglądzie podana jako porada','Na razie konsultuję się z pierogiem','Nie komentuj mojej skóry przy wszystkich, ponieważ o swoje zdrowie dbam samodzielnie i nie prosiłem o diagnozę','A jak ty się ostatnio czujesz, poza tymi medycznymi obserwacjami przy stole?'],
+ ['granice','Ale schudłaś, teraz wyglądasz jak człowiek','Komentowanie ciała','Pochwała uzależniona od rozmiaru','Człowiekiem byłam także wcześniej','Nie oceniaj mojej wagi ani wtedy, ani teraz, ponieważ mój wygląd nie decyduje o mojej wartości','Co tobie ostatnio poprawia nastrój, kiedy nie trzeba go uzależniać od wagi?'],
+ ['granice','Tobie już chyba wystarczy tego ciasta','Komentowanie jedzenia','Kontrola porcji dorosłej osoby','Ciasto jeszcze nie zgłosiło sprzeciwu','Nie licz mi porcji na talerzu, ponieważ jako dorosła osoba sam decyduję o tym, ile chcę zjeść','Które ciasto z dzieciństwa pamiętasz najbardziej, gdy jeszcze nikt nie liczył dokładnych porcji?'],
+ ['granice','Daj buziaka, nie bądź dzikusem','Naruszenie granic fizycznych','Odmowa dotyku zostaje zawstydzona','Dzikus wita się dziś machaniem','Nie całuj mnie i nie namawiaj do dotyku, ponieważ moja odmowa jest ostateczna i nie oznacza braku szacunku','Jak w ogóle minęła wam droga tutaj, zanim zaczęło się oficjalne powitanie?'],
+ ['granice','Po co zamykasz drzwi, co tam ukrywasz?','Kontrola','Potrzeba prywatności uznana za winę','Tajną recepturę na święty spokój','Zamykam drzwi i mam do tego pełne prawo, ponieważ potrzeba prywatności nie oznacza niczego podejrzanego','Gdzie ty najchętniej odpoczywasz, gdy masz ochotę na chwilę własnej przestrzeni za zamkniętymi drzwiami?'],
+ ['granice','Daj, ja to zrobię, ty nie potrafisz','Deprecjonowanie','Pomoc odebrana razem z poczuciem kompetencji','Świetnie, chętnie popatrzę na mistrza','Nie mów, że nie potrafię, ponieważ taka ocena zniechęca i jest po prostu niesprawiedliwa','Co mam w takim razie przynieść albo podać do stołu, skoro wolisz zrobić to po swojemu?'],
+ ['granice','W tym domu robi się po mojemu, nawet jak jesteś dorosły','Kontrola przestrzeni','Gościna staje się prawem do rządzenia','Poproszę o regulamin przy wejściu','Nie będziesz mną rządzić tylko dlatego, że tu siedzę, ponieważ dorosłym ludziom należy się wzajemny szacunek','Co w ogóle zmieniło się w tym mieszkaniu od zeszłego roku, poza zasadami dla gości?'],
+ ['granice','Jak mnie kochasz, to zostaniesz do jutra','Szantaż emocjonalny','Miłość staje się warunkiem uległości','Kocham i mam bilet na dzisiaj','Wychodzę dzisiaj i nie testuj mojej miłości poprzez wymuszanie zmiany ustalonych planów','Kiedy w styczniu masz wolniejszy weekend na spokojne spotkanie bez stawiania warunków?'],
+ ['granice','Przez ciebie babcia płakała','Wzbudzanie poczucia winy','Odpowiedzialność za łzy przypisana jednej osobie','Zaniosę chusteczki, ale nie akt oskarżenia','Nie obarczaj mnie winą za emocje babci, ponieważ nie zrobiłem niczego złego, stawiając własną granicę','Chodźmy do babci i zapytajmy, co u niej słychać, zamiast snuć domysły przy stole'],
+ ['granice','Płaciliśmy za twoje studia, więc słuchaj','Dług wdzięczności','Dawna pomoc kupuje prawo do decyzji','Faktury rozumiem, pilota do mojego życia nie było w zestawie','Pieniądze wydane na edukację nie dają ci prawa decydować za mnie, ponieważ nie jestem własnością rodziców','Jak ty sam wspominasz czas swojej edukacji, kiedy jeszcze nikt nie wystawiał za niego rachunku?'],
+ ['granice','Zapytaj matkę, czemu ma do mnie pretensje','Triangulacja','Dziecko ma prowadzić cudzy spór','Poczta świąteczna dziś nieczynna','Nie będę pośrednikiem w waszej sprawie, ponieważ nie jest moją rolą przekazywanie cudzych pretensji','Włączymy w tle jakieś spokojne kolędy, skoro rozmowa zeszła na trudniejsze tory?'],
+ ['granice','Ty jedna mnie rozumiesz, ojciec jest beznadziejny','Parentyfikacja','Dziecko obsadzone w roli powiernika przeciw rodzicowi','Mój dyżur terapeutyczny nie obejmuje świąt','Nie będę słuchać obrażania taty ani wchodzić w rolę powiernika, ponieważ to konflikt w waszym małżeństwie','Masz ochotę wyjść na krótki spacer po kolacji, żeby na chwilę zmienić otoczenie?'],
+ ['granice','Po mnie w tym domu nikt nie zapłacze','Robienie z siebie ofiary','Dramatyczne zdanie wymusza zapewnienia','Na razie wolę cię przy stole niż w przemówieniu','Nie wymuszaj na mnie zapewnień takimi zdaniami, bo nie służą one żadnej szczerej rozmowie','Co ostatnio dało ci poczucie, że dobrze spędzasz czas w swoim własnym gronie?'],
+ ['granice','Rób tak dalej, to zostaniesz całkiem sam','Zawoalowana groźba','Samotność użyta jako straszak','Sam, ale może z dokładką ciszy','Nie groź mi samotnością, ponieważ moje relacje i decyzje buduję na własnych zasadach','Kto z twoich bliskich jest teraz dla ciebie największym wsparciem na co dzień?'],
+ ['granice','No jedz, nie rób scen','Wymuszanie uległości','Odmowa nazwana awanturą','Scena będzie krótka, czyli dziękuję i kurtyna','Nie zjem więcej i nie nazywaj zwykłej odmowy robieniem scen, ponieważ mam prawo przestać jeść, gdy jestem syty','Skąd w ogóle pochodzi ten przepis na dzisiejszą potrawę, bo smakuje wyjątkowo dobrze?'],
+ ['granice','Nigdy ci tego nie obiecywałam','Gaslighting','Zaprzeczenie ustaleniom przenosi wątpliwość na odbiorcę','Od dziś świąteczne umowy spisujemy na serwetce','Pamiętam tę obietnicę bardzo dobrze i nie wmówisz mi, że jej nie było','Kto z nas zajmie się w tym roku zakupami przed sylwestrem, żeby wszystko było jasne z góry?'],
+ ['granice','Coś ci się przyśniło, nikt na ciebie nie krzyczał','Gaslighting','Doświadczenie zostaje nazwane snem','Sen z dźwiękiem przestrzennym','Krzyk był i nie będę udawać, że mi się przyśniło, ponieważ ufam swojemu słuchowi i pamięci','Pójdę na moment po świeże powietrze, bo cisza dobrze robi po głośniejszych rozmowach'],
+ ['granice','Płaczesz? O taką głupotę?','Gaslighting emocjonalny','Emocja zostaje ośmieszona','Głupota najwyraźniej ma mocną cebulę','Nie wyśmiewaj moich łez i nie nazywaj moich przeżyć głupotą, bo nie ty oceniasz, co ma prawo mnie boleć','Wyjdę na chwilę na balkon, żeby złapać trochę oddechu i zaraz wracam do stołu'],
+ ['granice','Przecież to tylko klaps, wyrosłeś na ludzi','Minimalizowanie','Przemoc wobec dziecka przedstawiona jako drobiazg','Wyrosłem, ale nie dzięki temu','Bicie dziecka to przemoc i nie będę tego bagatelizować ani nazywać metodą wychowawczą','Co według ciebie najbardziej pomaga dzisiaj dzieciom dobrze rosnąć w spokojnej atmosferze?'],
+ ['granice','Po co ci psycholog, masz rodzinę','Gaslighting emocjonalny','Potrzeba pomocy zostaje zakwestionowana','Rodzina ma wiele talentów, dyplomu jeszcze nie widziałem','Moje leczenie i korzystanie z pomocy specjalisty to moja decyzja, ponieważ rodzina nie zastępuje terapii','A jak wy dbacie o swój spokój na co dzień, gdy nie sięgacie po pomoc specjalisty?'],
+ ['granice','Nie dramatyzuj, każdy jest czasem smutny','Minimalizowanie','Cierpienie sprowadzone do chwilowego nastroju','Mój smutek ma w tym roku dłuższy abonament','Nie pomniejszaj mojego stanu i nie porównuj go ze zwykłym gorszym dniem, bo nie wiesz, co naprawdę przeżywam','A co tobie osobiście najbardziej pomaga się podnieść w zwykły gorszy dzień?'],
+ ['granice','Ja to mówię dla twojego dobra','Racjonalizacja','Krytyka ukryta za dobrą intencją','Dobro poproszę w łagodniejszym opakowaniu','Nie chcę takiej troski i proszę przestać, ponieważ intencja nie zwalnia z szacunku do drugiej osoby','Co dobrego planujecie na resztę świąt, żeby każdy mógł odpocząć tak, jak lubi?'],
+ ['granice','Zawsze byłeś ten trudny','Uogólnienie','Etykieta zamiast rozmowy o zdarzeniu','Konsekwencja to też talent','Nie przypinaj mi tej etykiety, ponieważ nie jestem problemem, tylko osobą, która broni swoich granic','Z czego jesteś najbardziej dumna w naszym obecnym kontakcie, niezależnie od dawnych określeń?'],
+ ['granice','Widać, że wielkie miasto uderzyło ci do głowy','Deprecjonowanie','Zmiana poglądów przypisana pysze','Na razie uderzył mnie tylko czynsz','Nie obrażaj mnie za miejsce, w którym mieszkam, ponieważ moje poglądy wynikają z własnego doświadczenia','Co ty najbardziej cenisz w swojej obecnej okolicy, skoro już porównujemy różne miejsca?'],
+ ['granice','Normalni ludzie tak nie myślą','Polaryzacja','Inny pogląd wyklucza z grona normalnych','Czyli mam miejsce w sekcji limitowanej','Nie nazywaj mnie nienormalnym tylko dlatego, że mam inne zdanie, bo różnorodność poglądów jest naturalna','O czym lekkim i przyjemnym dawno nie rozmawialiśmy, co potrafi połączyć wszystkich przy stole?'],
+ ['granice','Młodym to się już nie chce pracować','Uogólnienie pokoleniowe','Stereotyp zastępuje wiedzę o rozmówcy','Właśnie odpoczywam po tym niepracowaniu','Nie obrażaj mojego pokolenia stereotypami, ponieważ ciężko pracuję na własne utrzymanie','Jak wyglądała twoja pierwsza praca, zanim zmieniły się wymagania na rynku?'],
+ ['granice','Kto nie idzie na pasterkę, ten psuje święta','Presja światopoglądowa','Udział w praktyce staje się warunkiem przynależności','Obiecuję nie psuć ich nawet z kanapy','Nie idę na pasterkę i nie będę się z tego tłumaczyć, ponieważ udział w praktykach religijnych jest dobrowolny','O której planujecie wyjść z domu na pasterkę, żeby wszystko spokojnie zdążyć?'],
+ ['granice','Domyśl się, o co mi chodzi','Komunikacja nie wprost','Odbiorca ma odgadnąć zarzut','Moja kryształowa kula ma wolne','Nie będę się domyślać, ponieważ nie czytam w myślach i oczekuję jasnego komunikatu','Nakładać już sałatkę na stół, skoro temat zszedł na trudniejsze zagadki?'],
+ ['granice','Nie, nie, baw się dobrze, ja posiedzę sama','Męczeństwo','Zgoda na wyjście obciążona winą','Skorzystam z pierwszej części wypowiedzi','Wychodzę i nie przyjmuję poczucia winy, ponieważ sama odrzucasz wspólne propozycje','Jak wrócę, opowiesz mi, co ci się dzisiaj najbardziej podobało podczas wieczoru?'],
+ ['granice','Miło, że raczyłaś się zjawić','Sarkazm','Powitanie staje się naganą','Raczyłam, nawet z prezentami','Nie witaj mnie drwiną, ponieważ przyszłam tutaj z dobrą wolą i oczekuję podstawowej uprzejmości','Jak minął wam dzień przed samą kolacją, zanim zaczęło się odliczanie spóźnień?'],
+ ['granice','Ciekawe, że dla znajomych zawsze masz czas','Wyrzut nie wprost','Pretensja ukryta w porównaniu','Znajomi mają świetny system rezerwacji','Nie rozliczaj mnie z tego, jak dzielę swój czas, ponieważ dbam o różne relacje na własnych zasadach','Jaki dzień po świętach proponujesz na wspólną kawę, żeby nie trzeba było porównywać grafików?'],
+ ['granice','Ja już się nie odzywam','Ciche dni','Zapowiedź milczenia jako kara','Uszanuję ciszę, pierogi też milczą','Nie będę zabiegać o przerwanie tej kary milczeniem, bo konflikty rozwiązuje się rozmową','Kto ma ochotę rozłożyć karty po kolacji, kiedy już wszyscy nacieszą się ciszą?'],
+ ['granice','Smaczne, jak na pierwszy raz','Ukryta krytyka','Pochwała z dopiskiem, który ją odbiera','Drugi raz będzie za dopłatą','Daruj sobie przytyk ukryty w pochwale, ponieważ nie służy on niczemu poza umniejszeniem wysiłku','A jak tobie udała się ta potrawa za pierwszym razem, zanim doszłaś do dzisiejszej wprawy?'],
+ ['granice','Znowu te twoje wymysły z wegetarianizmem','Komentowanie jedzenia','Wybór żywieniowy wyśmiany przy stole','Wymysły są dziś wyjątkowo chrupiące','Nie kpij z tego, co jem, ponieważ mój sposób odżywiania nikomu nie szkodzi i nie podlega ocenie','Wigilia ma mnóstwo dań bez mięsa, które z nich zawsze najbardziej lubisz?'],
+ ['granice','Pokaż wyciąg, zobaczymy, na co wydajesz','Naruszenie prywatności','Żądanie wglądu w cudze finanse','Wyciąg z maku mogę pokazać','Nie pokażę wyciągu i proszę więcej nie pytać, ponieważ moje konto bankowe jest całkowicie prywatne','Jakie macie plany na nadchodzący rok, poza zaglądaniem do cudzych rachunków?'],
+ ['zycie','W przyszłym roku chcę widzieć pierścionek','Presja czasu','Życzenie zamienia się w ultimatum z terminem','Pierścionek na serwetce liczy się już teraz','Nie wyznaczaj mi terminów w życiu prywatnym, ponieważ decyzja o małżeństwie należy wyłącznie do nas dwojga','Jak wam w ogóle minął tegoroczny grudzień, zanim zaczęło się planowanie kolejnego roku?'],
+ ['granice','Bez dzieci to nie jest prawdziwa rodzina','Narzucanie modelu rodziny','Jeden model rodziny uznany za jedyny ważny','Moja rodzina działa bez certyfikatu','Nie podważaj mojej rodziny, ponieważ o jej wartości decyduje więź i szacunek, a nie narzucony schemat','Co dla ciebie samego jest najważniejsze w rodzinie, niezależnie od jej składu?'],
+ ['granice','Wynajmujesz? To wyrzucanie pieniędzy w błoto','Presja ekonomiczna','Sytuacja mieszkaniowa oceniona bez znajomości możliwości','Błoto ma za to dobrą lokalizację','Nie oceniaj moich wydatków mieszkaniowych, ponieważ wynajem jest świadomą decyzją dopasowaną do mojej sytuacji','A ty długo mieszkałaś w jednym miejscu, zanim podjęłaś swoje najważniejsze decyzje?'],
+ ['granice','To tylko kot, nie przesadzaj z tą żałobą','Gaslighting dotyczący więzi','Strata ważnej istoty zostaje zlekceważona','Dla mnie to był ktoś, nie tylko kot','Nie umniejszaj mojej żałoby po zwierzęciu, ponieważ masz prawo nie rozumieć tej więzi, ale nie wolno ci jej wyśmiewać','Czy w twoim życiu było kiedyś jakieś ważne zwierzę, które zostawiło po sobie dużo dobrych wspomnień?'],
+ ['granice','Czemu się rozstaliście? Opowiadaj wszystko','Naruszenie prywatności','Bolesne przeżycie staje się rozrywką przy stole','Ten odcinek nie będzie dziś emitowany','Nie opowiem o szczegółach rozstania, ponieważ to prywatne przeżycie, a nie temat do dyskusji przy kolacji','Jakie plany na styczeń macie w tym roku, skoro już patrzymy w przyszłość?'],
+ ['porown','Tomek od sąsiadów co niedzielę odwiedza rodziców','Porównanie społeczne','Cudze dziecko służy za miarę przywiązania','Tomek ma wyraźnie lepszy rozkład jazdy','Nie porównuj mnie z Tomkiem, ponieważ każdy ma inną odległość, pracę i własne możliwości','Kiedy nam najbardziej pasuje następne spotkanie, bez porównywania się z sąsiadami?'],
+ ['porown','Twoja kuzynka umie zająć się domem','Porównanie w rodzinie','Kuzynka staje się wzorcem roli domowej','Świetnie, niech prowadzi warsztaty','Nie porównuj mnie z kuzynką, ponieważ każdy prowadzi swój dom według własnych potrzeb i możliwości','Co tobie najbardziej ułatwia codzienne prowadzenie domu, poza dobrym przykładem z rodziny?'],
+ ['granice','Z takimi biodrami to rodzić łatwo','Komentowanie ciała','Ciało sprowadzone do funkcji rozrodczej','Biodra dziś służą głównie do siedzenia','Nie mów tak o moim ciele, ponieważ sprowadzanie mnie do funkcji biologicznych jest nieprzyzwoite','Jak ci się podoba tegoroczny wystrój stołu, bo od razu rzuca się w oczy?'],
+ ['granice','Zostawisz na talerzu? Obrazisz gospodynię','Przymus jedzenia','Sytość ma ustąpić przed obawą o urażenie','Zabieram na jutro z pełnymi honorami','Nie zjem więcej i nie nalegaj, ponieważ dbanie o własne sygnały sytości nie jest obrazą dla nikogo','Czy masz pudełka, żeby spakować trochę na jutro, bo szkoda, żeby cokolwiek się zmarnowało?'],
+ ['granice','Kto to widział tak się malować na Wigilię','Niechciana ocena','Wygląd poddany publicznemu osądowi','Teraz już widział cały stół','Mój makijaż nie podlega publicznej ocenie i czuję się w nim dobrze, więc proszę przestać komentować','A jakiej tradycji najbardziej pilnujesz przy przygotowaniach, żeby czuć się sobą?'],
+ ['granice','Daj telefon, sprawdzę, kto do ciebie pisze','Kontrola','Prywatna korespondencja uznana za dostępną dla rodziny','Telefon ma dziś tajemnicę wigilijną','Nie dam ci telefonu, ponieważ nikt nie ma prawa kontrolować mojej prywatnej korespondencji','Kto dziś odpowiada za muzykę w tle, skoro już sięgamy po różne urządzenia?'],
+ ['granice','Do czego ci ten drugi kieliszek, liczysz je?','Krytyka zachowania','Drobna czynność staje się okazją do zawstydzenia','Liczę głównie pierogi','Nie rozliczaj mnie z tego przy stole, ponieważ jako osoba dorosła sam kontroluję swoje wybory','Wzniesiemy toast za nadchodzący rok, bez liczenia każdego kolejnego łyka?'],
+ ['granice','Jeden toast za babcię, chyba jej nie odmówisz','Przymus alkoholu','Toast ma sprawić, że odmowa wygląda na brak szacunku','Wznoszę go kompotem, równie serdecznie','Nie wypiję alkoholu, ponieważ szacunek do babci nie zależy od zawartości kieliszka','Za zdrowie babci kompotem, sto lat, bo to akurat najlepsze życzenie przy tym stole!'],
+ ['granice','Usiądź wujkowi na kolanach, jak kiedyś','Naruszenie granic fizycznych','Dziecięcy zwyczaj narzucany bez zgody','Krzesło ma dziś wyłączność','Nie usiądę i proszę nie proponować tego więcej, ponieważ dawne zwyczaje dziecięce mnie nie obowiązują','Co najbardziej pamiętasz z tamtych dawnych świąt, kiedy jeszcze nikt nie był dorosły?'],
+ ['granice','Po tym, jak mnie zostawiłeś w święta, mam gorsze serce','Wbudowane poczucie winy','Stan zdrowia zostaje użyty jako zarzut','O serce zadbajmy z kardiologiem','Nie obarczaj mnie winą za swój stan zdrowia, ponieważ za leczenie i kondycję odpowiadasz we współpracy z lekarzem','Czy brałeś dziś leki i na kiedy masz kolejną wizytę kontrolną u lekarza?'],
+ ['granice','Mieszkałeś u nas za darmo, to teraz pomożesz','Dług wdzięczności','Dzieciństwo przedstawione jako zaległy rachunek','Regulaminu kołyski nie podpisywałem','Pomogę tylko wtedy, gdy sam się zgodzę, ponieważ dzieciństwo nie jest pożyczką do odpracowania','Co konkretnie zostało jeszcze do zrobienia w kuchni, żeby wszyscy mogli zaraz usiąść?'],
+ ['granice','Powiedz bratu, że nie ma po co przychodzić','Triangulacja','Odrzucenie ma zostać przekazane cudzymi ustami','Ta przesyłka wraca do nadawcy','Nie przekażę mu takiej wiadomości, ponieważ nie będę posłańcem w waszym konflikcie','Kiedy ostatnio rozmawiałeś z nim bezpośrednio, bez potrzeby angażowania rodziny?'],
+ ['granice','Ty musisz pilnować, żeby tata nie pił','Parentyfikacja','Dziecko obarczone odpowiedzialnością za nałóg rodzica','Na strażnika trzeźwości nie mam uprawnień','Nie odpowiadam za picie taty, ponieważ żaden dorosły ani dziecko nie może kontrolować nałogu drugiej osoby','Czy wiesz, gdzie po świętach można znaleźć dobre wsparcie w trudniejszych sprawach?'],
+ ['granice','Znowu psujesz wszystkim atmosferę','Wzbudzanie poczucia winy','Za napięcie obwiniona jest osoba protestująca','Atmosfera chyba ma więcej autorów','Nie wezmę na siebie winy za atmosferę, ponieważ napięcie wywołuje przekraczanie granic, a nie mój sprzeciw','Wyjdę na chwilę się przewietrzyć, żeby dać wszystkim moment na złapanie oddechu'],
+ ['granice','Jak pójdziesz do nich, to do nas nie wracaj','Szantaż emocjonalny','Kontakt z jednymi karany utratą drugich','Święta to nie transfer klubowy','Nie będę wybierać między bliskimi pod groźbą, ponieważ to manipulacja, na którą się nie godzę','Jakie macie plany na jutrzejsze popołudnie, gdy już opadną pierwsze emocje?'],
+ ['granice','Jest mi wszystko jedno, najwyżej znowu będę płakać','Robienie z siebie ofiary','Łzy zapowiedziane jako cena odmowy','Chusteczki są obok, decyzja zostaje','Twoje łzy nie zmienią mojej decyzji, ponieważ mam prawo mówić nie, nawet jeśli wywołuje to rozczarowanie','Podać ci chusteczkę albo szklankę wody, zanim wrócimy do kolacji?'],
+ ['granice','Jeszcze mnie popamiętasz','Zawoalowana groźba','Niejasna zapowiedź odwetu ma zastraszyć','Pamięć mam dobrą, poproszę o konkrety','Nie groź mi, ponieważ nie będę prowadzić rozmowy w atmosferze zastraszania','Idę na chwilę do kuchni po dokładkę herbaty, komu jeszcze zaparzyć?'],
+ ['granice','Tak się umawialiśmy, tylko ty nie pamiętasz','Gaslighting','Niepamięć przypisana odbiorcy ma zamknąć spór','Następnym razem poproszę protokół','Na to się nie zgadzałem i nie wmówisz mi braku pamięci, ponieważ jasno pamiętam nasze ustalenia','Zapiszmy następne ustalenia w kalendarzu, żeby pamięć nikomu nie płatała figli'],
+ ['granice','Masz urojenia, ciocia wcale cię nie obraziła','Gaslighting','Spostrzeżenie zostaje nazwane zaburzeniem','Słuch mam wciąż na gwarancji','Słyszałem to wyraźnie i nie nazywaj moich spostrzeżeń urojeniem, ponieważ nie zgadzam się na takie podważanie faktów','Przejdę się na chwilę do drugiego pokoju, żeby nie rozstrzygać tego przy stole'],
+ ['granice','Histeryzujesz jak zwykle','Gaslighting emocjonalny','Silna reakcja zamieniona w wadę charakteru','Dziś wersja świąteczna, z podwójnym głosem rozsądku','Nie nazywaj mnie histeryczką ani histerykiem, ponieważ stanowczy sprzeciw nie jest brakiem opanowania','Idę umyć ręce i wracam za kilka minut, jak już wszyscy odetchniemy'],
+ ['granice','Poronienie? Tak wczesne to jeszcze nic','Minimalizowanie','Ból po stracie ciąży zostaje zanegowany','Dla mnie to strata i tak ją traktuję','Nie mów tak o mojej stracie, ponieważ nie ty decydujesz o tym, jak bardzo ma prawo mnie to boleć','Wychodzę teraz na chwilę z pokoju, żeby pobyć samemu'],
+ ['granice','Powiedziałam prawdę, nie moja wina, że boli','Racjonalizacja','Szczerość zwalnia z odpowiedzialności za formę','Prawda zniesie też grzeczność','Nie obrażaj mnie pod pozorem mówienia prawdy, ponieważ szczerość bez szacunku to zwykła złośliwość','Kto ma ochotę na krótki spacer po kolacji, skoro już powiedzieliśmy sobie wszystko?'],
+ ['granice','Z tobą zawsze są problemy','Uogólnienie','Jedna sytuacja staje się wyrokiem o osobie','Zawsze to bardzo długi abonament','Nie nazywaj mnie problemem, ponieważ jedna różnica zdań nie przekreśla całej osoby','Co cię teraz w codzienności najbardziej martwi, jeśli pominąć ogólne hasła?'],
+ ['granice','Teraz każdy ma jakieś spektrum, wymyślają','Gaslighting','Diagnoza i doświadczenie zostają zakwestionowane','Na szczęście diagnozy nie ustala się przy karpiu','Nie podważaj medycznych diagnoz przy stole, ponieważ nie jest to wymysł, lecz wiedza naukowa','Czego nowego ze świata nauki ostatnio się dowiedziałaś, co cię szczerze zaskoczyło?'],
+ ['granice','Tylko idiota w to wierzy','Polaryzacja','Obelga zastępuje argument','Idiota prosi o źródła i pieroga','Nie obrażaj mnie wyzwiskami, ponieważ obelga nie jest argumentem i kończy jakąkolwiek dyskusję','Którą kolędę włączamy jako następną, skoro argumenty już się wyczerpały?'],
+ ['granice','Wy, młodzi, wszystko macie podane na tacy','Uogólnienie pokoleniowe','Trudności pokolenia zostają pominięte','Tacy jeszcze nie dowieźli','Nie lekceważ mojej pracy i wysiłku, ponieważ każde pokolenie mierzy się z własnymi, trudnymi kosztami','Co dla ciebie było najtrudniejsze na początku dorosłego życia, kiedy wszystko wyglądało inaczej?'],
+ ['granice','Ślub tylko cywilny to żaden ślub','Presja światopoglądowa','Własna norma religijna narzucona cudzemu związkowi','Urząd był innego zdania','Nie oceniaj mojego małżeństwa przez pryzmat własnej wiary, ponieważ jest ono w pełni ważne i legalne','Jak wspominacie swoje pierwsze wspólne lata po ślubie, niezależnie od samej ceremonii?'],
+ ['granice','Ty się nie odzywaj, co ty wiesz o życiu','Deprecjonowanie','Prawo głosu odebrane ze względu na osobę','Właśnie zbieram doświadczenie przy tym stole','Nie uciszaj mnie, ponieważ mam takie samo prawo do własnego zdania jak każdy inny dorosły przy stole','Jak ty sam zapamiętałeś tamtą sytuację z własnej perspektywy?'],
+ ['granice','Dawniej dzieci nie pyskowały','Idealizacja przeszłości','Sprzeciw dorosłego nazwany brakiem wychowania','Dawniej też robiono świetny kompot','Mam prawo ci odmówić i nie nazywaj mojego sprzeciwu pyskowaniem, ponieważ nie jestem dzieckiem','Co w tamtych czasach dawało wam najwięcej radości, zanim pojawiły się dzisiejsze dyskusje?'],
+ ['granice','Niektórzy to potrafią pamiętać o imieninach','Komunikacja nie wprost','Zarzut skierowany bez wskazania adresata','Niektórzy chętnie przyjmą przypomnienie','Mów do mnie wprost albo daj spokój, ponieważ nie będę odpowiadać na ogólne aluzje','Kiedy wypadają następne imieniny, to od razu zapiszę sobie w kalendarzu, żeby pamiętać'],
+ ['granice','Po co mi prezent, i tak nikt o mnie nie myśli','Męczeństwo','Odrzucenie gestu ma wywołać winę','Prezent jednak twierdzi inaczej','Nie będę się tłumaczyć z tego prezentu, ponieważ został wybrany specjalnie dla ciebie z życzliwością','Co najbardziej lubisz dostawać na święta, żeby następnym razem łatwiej było trafić w gust?'],
+ ['granice','No proszę, umiesz jednak pozmywać','Sarkazm','Podziękowanie zamienione w drwinę','Mam też inne ukryte talenty','Nie kpij ze mnie, ponieważ sarkazm nie zastępuje podziękowania ani nie zachęca do dalszej pomocy','Kto zajmie się teraz wycieraniem naczyń, skoro zmywanie mamy już z głowy?'],
+ ['granice','Ale ty teraz ważny, nawet nie zadzwonisz','Wyrzut nie wprost','Tęsknota podana jako oskarżenie o pychę','Ważny numer to nadal ten sam','Nie wyśmiewaj mnie za brak telefonu, ponieważ mam obowiązki, które nie wynikają z braku szacunku','W który dzień tygodnia najlepiej do ciebie zadzwonić, żeby trafić na spokojniejszy moment?'],
+ ['granice','Po co płacisz za terapię, weź się w garść','Gaslighting emocjonalny','Potrzeba pomocy przedstawiona jako słabość','Garść mam zajętą pierogiem, terapia zostaje','Nie komentuj mojej terapii, ponieważ to profesjonalne dbanie o zdrowie psychiczne i moja prywatna sprawa','A co tobie pomaga się najbardziej wyciszyć po ciężkim tygodniu pracy?'],
+ ['granice','Ubierz się porządnie, wstyd przed ludźmi','Niechciana ocena','Strój oceniony przez pryzmat cudzych spojrzeń','Ludzie są dziś głównie zajęci jedzeniem','Nie zmienię ubrania, ponieważ ubieram się dla własnego komfortu, a nie po to, by zadowolić cudze spojrzenia','Czyj strój najbardziej pamiętasz z dawnych rodzinnych świąt, kiedy jeszcze nikt nie patrzył na opinię ludzi?'],
+ ['zycie','Najpierw kariera, a potem będzie za późno','Presja czasu','Plany zawodowe przedstawione jako wyścig z biologią','Zegarek mam, kalendarz też','Nie pospieszaj mnie, ponieważ sam ustalam kolejność swoich celów i biorę za nie odpowiedzialność','A co tobie dało w życiu zawodowym najwięcej satysfakcji, gdy jeszcze miałeś wszystko przed sobą?'],
+ ['zycie','Porządny człowiek w twoim wieku ma już żonę','Narzucanie norm','Stan cywilny staje się miarą przyzwoitości','Porządek zacząłem od szafy','Nie oceniaj mnie po stanie cywilnym, ponieważ przyzwoitość mierzy się czynami, a nie obrączką','Kogo ty sam najbardziej cenisz w życiu za zwykłą, codzienną życzliwość?'],
+ ['granice','Na starość zostaniesz tylko z tymi kotami','Straszenie samotnością','Czarny scenariusz ma zmienić czyjeś wybory','Koty już przyjęły zaproszenie','Nie strasz mnie starością, ponieważ moje obecne wybory i relacje są świadome i nie wymagają twojej korekty','Czy w twoim domu zawsze były jakieś zwierzaki, które dotrzymywały towarzystwa?'],
+ ['granice','Tylko syn przedłuży nazwisko','Narzucanie modelu rodziny','Wartość dziecka uzależniona od płci','Nazwisko przetrwało już gorsze czasy','Nie ustalisz, jakie mam mieć dzieci, ponieważ płeć nie decyduje o wartości żadnego człowieka','Skąd właściwie pochodziło nazwisko naszej prababci, skoro już zaglądamy w drzewo genealogiczne?'],
+ ['granice','Z twoją pensją to lepiej nie myśl o wakacjach','Presja ekonomiczna','Dochód staje się powodem do upokorzenia','Myślenie na szczęście nadal jest bezpłatne','Nie komentuj moich zarobków ani planów, ponieważ sam zarządzam swoim budżetem i odpoczynkiem','Jakie miejsca w Polsce lubicie najbardziej na krótki, spokojny wyjazd?'],
+ ['granice','Przyjaciele to nie rodzina, daj spokój','Gaslighting dotyczący więzi','Wybrane bliskie relacje zostają odrzucone','Moi przyjaciele też mają dobre pierogi','Nie umniejszaj moich przyjaźni, ponieważ relacje z wyboru są dla mnie równie ważne i realne','Z kim spoza rodziny masz swój najdłuższy kontakt, który przetrwał próbę czasu?'],
+ ['granice','Ile masz teraz kredytu?','Naruszenie prywatności','Zadłużenie wyciągane przy świadkach','Tyle, że bank pamięta o mnie w święta','Nie podam tej informacji, ponieważ wysokość moich zobowiązań jest prywatna i nie dotyczy osób trzecich','Jakie macie wydatki albo plany na przyszły rok, które najbardziej was cieszą?'],
+ ['granice','Staracie się o dziecko czy nie?','Naruszenie prywatności','Intymne sprawy pary stają się przesłuchaniem','Staramy się głównie zdążyć na kolację','Nie pytaj o to więcej, ponieważ nasze życie intymne i plany rodzinne nie są tematem do rozmowy','Co dobrego wydarzyło się u was w ostatnim kwartale, o czym jeszcze nie mówiliśmy?'],
+ ['porown','Kolega z twojej klasy jest już dyrektorem','Porównanie społeczne','Dawny rówieśnik staje się miarą porażki','Niech mu premia lekką będzie','Nie porównuj mnie z kolegami ze szkoły, ponieważ nie znamy swoich priorytetów i każdy idzie własną drogą','Kogo jeszcze z tamtej klasy czasem widujesz, poza sprawdzaniem stanowisk?'],
+ ['porown','Magister i nic z tego nie masz','Deprecjonowanie osiągnięć','Wykształcenie zostaje sprowadzone do pieniędzy','Mam przynajmniej ładny dyplom','Nie przekreślaj mojego wysiłku i edukacji, ponieważ jej wartość nie sprowadza się wyłącznie do wypłaty','Jaką książkę albo kurs ty najbardziej zapamiętałeś, niezależnie od tego, czy się opłacało?'],
+ ['porown','Twój brat to przynajmniej umie zarobić','Porównanie w rodzinie','Jedno z rodzeństwa wyniesione kosztem drugiego','Niech więc stawia deser','Nie porównuj mnie z bratem pod względem pieniędzy, ponieważ takie zestawienia psują relacje i nie wnoszą nic dobrego','Czym brat poza pracą ostatnio się interesuje, skoro już tak często go wspominamy?'],
+ ['granice','Brzuch ci urósł, to ciąża?','Komentowanie ciała','Pytanie o ciało i ciążę bez podstaw do ingerencji','To pierogi proszą o anonimowość','Nie komentuj mojego brzucha ani nie zadawaj pytań o ciążę, ponieważ jest to poważne naruszenie mojej prywatności','Jak wam się udało zorganizować tegoroczne święta, żeby wszystko było gotowe na czas?'],
+ ['granice','Jak nie spróbujesz wszystkich dwunastu, będzie pech','Przymus jedzenia','Tradycja zmienia się w nakaz','Próbuję szczęścia w wersji skróconej','Nie zjem tego, na co nie mam ochoty, ponieważ tradycja nie zmusza mnie do przekraczania własnych granic','Która z tych dwunastu potraw jest twoją absolutną faworytką bez względu na przesądy?'],
+ ['granice','Te paznokcie to chyba żart','Niechciana ocena','Wybór wyglądu zostaje wyśmiany','Żart w wersji trwałej, hybrydowej','Nie drwij z mojego wyglądu, ponieważ to mój wybór i oczekuję podstawowego szacunku do cudzej estetyki','Co tobie ostatnio sprawiło drobną przyjemność, która poprawiła ci humor?'],
+ ['granice','Po co ci hasło, jeśli nie masz nic do ukrycia?','Kontrola','Prywatność przedstawiona jako dowód winy','Z tego samego powodu co zamek w łazience','Nie podam hasła, ponieważ prawo do prywatności nie wymaga posiadania żadnych tajemnic','Zagramy zaraz w jakąś planszówkę bez telefonów, gdzie liczy się tylko wspólny czas?'],
+ ['granice','Znów wychodzisz zapalić, ile można?','Krytyka zachowania','Nawyk staje się pretekstem do publicznego wytyku','Policzę po świętach','Nie rozliczaj mnie przy wszystkich z moich nawyków, ponieważ jestem osobą dorosłą i odpowiadam za swoje zdrowie','Kto ma ochotę przejść się później po okolicy, skoro wieczór jest taki spokojny?'],
+ ['granice','Mięsa nie jesz? To z czego ty żyjesz?','Komentowanie jedzenia','Dieta przedstawiona jako dziwactwo wymagające obrony','Od rana całkiem skutecznie','Moja dieta nie jest do dyskusji ani do wyśmiewania, ponieważ sam decyduję o tym, co jem','Które bezmięsne danie wigilijne lubisz najbardziej, bo akurat dziś jest ich pod dostatkiem?'],
+ ['granice','Co z ciebie za facet, jak nie pijesz','Przymus alkoholu','Stereotyp męskości służy do wymuszenia picia','Facet z pełną pamięcią z Wigilii','Nie piję alkoholu i nie obrażaj mnie za to, ponieważ moja wartość i męskość nie zależą od zawartości szklanki','Za co w tym roku wznosimy toast przy stole, żeby każdy mógł się do niego dołączyć?'],
+ ['granice','No daj się połaskotać, przecież to lubisz','Naruszenie granic fizycznych','Deklaracja cudzej przyjemności zastępuje zgodę','Ta atrakcja została wycofana','Nie dotykaj mnie, ponieważ tylko ja decyduję o tym, co jest dla mnie przyjemne i dopuszczalne','Opowiedz, co ciekawego działo się u ciebie w tym tygodniu, jak już wszyscy siedzimy spokojnie'],
+ ['granice','Ja dla ciebie nie spałam, a ty nie możesz zostać?','Wbudowane poczucie winy','Dawne trudy stają się argumentem przeciw decyzji','Teraz wszystkim przyda się sen','Nie użyjesz dawnych poświęceń, żeby mnie zatrzymać, ponieważ moje dzisiejsze plany nie przekreślają naszej relacji','Kiedy w najbliższym miesiącu masz wolny dzień na spokojną kawę bez pośpiechu?'],
+ ['granice','Tyle w ciebie zainwestowaliśmy','Dług wdzięczności','Dziecko przedstawione jako inwestycja ze zwrotem','Prospekt nie gwarantował zysków','Nie jestem waszą inwestycją finansową, ponieważ wychowanie dziecka nie wiąże się z obowiązkiem zwrotu posłuszeństwa','A co według was najbardziej się w życiu zwraca, jeśli nie liczyć samych wydatków?'],
+ ['granice','Powiedz siostrze, że sprawiła mi przykrość','Triangulacja','Skarga ma dotrzeć przez pośrednika','Kurier rodzinny ma dziś wolne','Powiedz jej to bez mojego udziału, ponieważ nie będę przekazywać cudzych żalów i wchodzić w wasz konflikt','Zawołać ją teraz na deser do stołu, żeby mogła sama wszystko opowiedzieć?'],
+ ['granice','Jesteś już dorosły, to pogódź nas z ojcem','Parentyfikacja','Dziecko wyznaczone na mediatora rodziców','Dyplomu mediatora brak','Nie będę godzić waszego małżeństwa, ponieważ to odpowiedzialność dwóch dorosłych osób, a nie ich dziecka','Kto ma ochotę na krótki spacer po okolicy, żeby trochę rozprostować nogi?'],
+ ['granice','Babcia czekała cały rok, a ty na dwie godziny?','Wzbudzanie poczucia winy','Czas wizyty zmieniony w krzywdę bliskiej osoby','Dwie godziny z pełnym zaangażowaniem','Zostanę tyle, ile zapowiedziałem i nie przyjmuję poczucia winy, bo liczy się jakość czasu, a nie jego długość','Babciu, opowiedz spokojnie, co u ciebie słychać od ostatniego spotkania?'],
+ ['granice','Jeśli go zaprosisz, to ja nie usiądę do stołu','Szantaż emocjonalny','Obecność uzależniona od wykluczenia innej osoby','Krzeseł wystarczy dla obojga','Nie ulegnę takiemu warunkowi, ponieważ nie będę wykluczać innych osób pod wpływem szantażu','Porozmawiajmy o tym przez chwilę spokojnie w kuchni, z dala od całego stołu'],
+ ['granice','Wszystko na mojej głowie, widocznie tak ma być','Męczeństwo','Skarga bez prośby o konkretną pomoc','Biorę z tej głowy zmywanie','Poproś wprost o pomoc albo nie rób mi wyrzutów, ponieważ nie będę brać odpowiedzialności za brak jasnego podziału zadań','Co konkretnie zostało teraz do zrobienia przy stole, żeby nikt nie został z tym sam?'],
+ ['granice','Dla nikogo w tym domu nic nie znaczę','Robienie z siebie ofiary','Temat sporu zastąpiony żądaniem zapewnień','Znaczysz, a temat nadal czeka','Nie zmienisz tak tematu na swoją krzywdę, ponieważ wciąż czekam na spokojną odpowiedź w sprawie, którą poruszyłem','Kto ma ochotę na herbatę w twoim towarzystwie, kiedy już wszyscy trochę zwolnimy?'],
+ ['granice','Zapamiętam, kto mi dzisiaj nie pomógł','Zawoalowana groźba','Zapowiedź wypominania ma wymusić posłuszeństwo','Proszę zapisać też, kto nakrywał','Nie zastraszaj mnie przyszłym wypominaniem, ponieważ to nie buduje chęci do współpracy','Jakie zadania zostały jeszcze na dziś wolne, żeby można je było jasno podzielić?'],
+ ['granice','Ustąp, jesteś mądrzejszy','Wymuszanie uległości','Pochwała służy do wymuszenia rezygnacji','Mądrość podpowiada zostać przy swoim','Nie ustąpię tylko dla ciszy, ponieważ rezygnacja ze swojej granicy nie jest oznaką mądrości, lecz uległości','Kto ma ochotę zagrać w karty po kolacji, skoro już powiedzieliśmy sobie swoje?'],
+ ['granice','Przeproś wujka, on już taki jest','Wymuszanie uległości','Zachowanie dorosłego usprawiedliwione kosztem urażonej osoby','Ten model wujka da się zaktualizować','Nie przeproszę za postawienie własnej granicy, ponieważ charakter dorosłego człowieka nie daje mu prawa do obrażania innych','Przeniosę się na wolne miejsce na drugim końcu stołu, żeby było trochę swobodniej'],
+ ['granice','Nikt ci niczego nie zabrał, sam zgubiłeś','Gaslighting','Zarzut odwrócony bez sprawdzenia faktów','Poproszę o świadków i herbatę','Nie wmawiaj mi winy bez sprawdzenia faktów, ponieważ najpierw trzeba wyjaśnić, co się naprawdę wydarzyło','Poszukajmy tego razem na spokojnie po kolacji, zamiast teraz się domyślać'],
+ ['granice','Od dziecka masz słabą pamięć','Gaslighting','Rodzinna etykieta podważa relację o zdarzeniach','Tę historię akurat pamiętam w wysokiej rozdzielczości','Nie podważaj mojej pamięci starą etykietą, ponieważ w ten sposób unikasz rozmowy o konkretnej sytuacji','A jakie wspomnienie z mojego dzieciństwa pamiętasz najwyraźniej, skoro mowa o dawnych latach?'],
+ ['granice','W naszej rodzinie nigdy nikt na nikogo nie krzyczał','Gaslighting','Zbiorowy mit wypiera czyjeś doświadczenie','To musieliśmy mieć bardzo głośne szepty','Nie wymażesz tego, co słyszałem, ponieważ mit o idealnej rodzinie nie zmienia moich rzeczywistych doświadczeń','Wyjdę na chwilę na zewnątrz złapać trochę powietrza i zaraz wrócę'],
+ ['granice','Znowu sobie coś ubzdurałaś','Gaslighting','Obawa nazwana wymysłem bez wysłuchania','Bzdura poprosiła o dokładne sprawdzenie','Nie nazywaj moich słów bzdurami, ponieważ zasługuję na wysłuchanie zamiast automatycznego odrzucenia','Wrócimy do tej rozmowy na spokojnie po świętach, gdy będzie więcej czasu na słuchanie'],
+ ['granice','Ale z ciebie mimoza','Gaslighting emocjonalny','Wrażliwość użyta jako obelga','Mimoza też ma swoje miejsce przy choince','Nie przezywaj mnie za to, że mam wrażliwość i własne granice, ponieważ obelga nie kończy problemu','Wyjdę przed dom popatrzeć chwilę na śnieg, bo dobrze robi krótka zmiana otoczenia'],
+ ['granice','Chłopaki nie płaczą','Gaslighting emocjonalny','Emocja zakazana ze względu na płeć','Ten egzemplarz płacze i działa dalej','Nie zabraniaj płakać, ponieważ emocje są ludzkie i nie mają płci, a ich tłumienie tylko szkodzi','Podać komuś chusteczkę albo szklankę wody, jeśli zrobiło się komuś ciężko?'],
+ ['granice','Złość piękności szkodzi, uśmiechnij się','Gaslighting emocjonalny','Sprzeciw sprowadzony do problemu z wyglądem','Uśmiech wróci po przeprosinach','Nie każ mi się uśmiechać, ponieważ mam prawo do złości i nie będę ukrywać jej dla czyjegoś komfortu','A co ciebie dziś najbardziej rozśmieszyło, bo dobrze byłoby się w końcu uśmiechnąć?'],
+ ['granice','Od jednego krzyku nikt nie umarł','Minimalizowanie','Brak śmierci ma dowodzić braku krzywdy','Poprzeczka jakości świąt leży dość nisko','Nie krzycz na mnie i nie usprawiedliwiaj tego brakiem tragedii, ponieważ krzyk jest przekroczeniem mojej granicy','Wrócę do stołu, kiedy emocje trochę opadną i zrobi się ciszej'],
+ ['granice','Wypalenie? Posiedzisz w święta i przejdzie','Minimalizowanie','Długotrwałe przeciążenie sprowadzone do braku drzemki','Drzemkę przyjmę, leczenia nie odwołuję','Nie bagatelizuj mojego stanu, ponieważ wypalenie to poważne przeciążenie, a nie chwilowe zmęczenie po jednym dniu','A jak ty sam ładujesz baterie po ciężkim tygodniu, gdy zwykła drzemka nie wystarcza?'],
+ ['granice','Mówię ci to, bo nikt inny ci nie powie','Racjonalizacja','Nadawca przypisuje sobie wyjątkowe prawo do krytyki','Może reszta zna sztukę pauzy','Nie chcę tej opinii i nie proszę cię o rolę jedynego szczerego krytyka w moim życiu','Kto ma dzisiaj w zanadrzu jakąś wesołą historię, która nikogo nie ocenia?'],
+ ['granice','Musiałem krzyknąć, bo inaczej nie słuchasz','Racjonalizacja','Odpowiedzialność za krzyk przerzucona na słuchającego','Przy normalnej głośności odbiór jest najlepszy','Nie odpowiadam za twój krzyk, ponieważ to ty wybierasz sposób, w jaki wyrażasz swoją frustrację','Zrobię nam chwilę przerwy na herbatę w kuchni, żeby każdy mógł spokojnie dokończyć myśl'],
+ ['granice','Ty nigdy nikomu nie pomagasz','Uogólnienie','Jedna sytuacja zamieniona w ocenę całego życia','Nigdy właśnie niosę talerze','Nie przyjmuję tego uogólnienia, ponieważ jest nieprawdziwe i pomija wszystko, co robię na co dzień','Co jeszcze mam teraz zabrać ze stołu do kuchni, żeby było luźniej?'],
+ ['granice','Cała twoja rodzina od ojca taka sama','Uogólnienie','Cechy przypisane przez pochodzenie','Geny dziś głównie jedzą śledzia','Nie obrażaj mnie ani rodziny ojca, ponieważ nie ponoszę odpowiedzialności za czyny innych i każdy jest osobną osobą','Kto pamięta najstarsze rodzinne kolędy, zanim wrócimy do innych tematów?'],
+ ['granice','Z kim przystajesz, takim się stajesz, i widać','Ukryta krytyka','Przysłowie pozwala obrazić bez nazwania zarzutu','Ostatnio przystaję głównie z pierogami','Nie obrażaj moich bliskich za pomocą przysłów, ponieważ jeśli masz zastrzeżenie, powiedz je otwarcie albo zachowaj dla siebie','Jakie jeszcze dawne przysłowia powtarzano często u was w domu?'],
+ ['granice','Odważna decyzja z tym kolorem ścian','Ukryta krytyka','Pozorny podziw niesie negatywną ocenę','Ściany dziękują za uznanie','Daruj sobie dwuznaczną ocenę mojego mieszkania, ponieważ urządzam je pod własny gust, a nie cudzy','A w jakich barwach ty sam czujesz się najlepiej, gdy nikt nie ocenia ścian?'],
+ ['granice','Niektórym to dobrze, siedzą i nic nie robią','Pasywna agresja','Przytyk zastępuje prośbę o pomoc','Niektórzy przyjmują konkretne zlecenia','Mów do mnie wprost, ponieważ przytyki nie wskazują, czego konkretnie ode mnie oczekujesz','W czym dokładnie przyda się teraz pomoc, jeśli miałbym podać jedną rzecz?'],
+ ['granice','Nie, nic, rozmawiajcie sobie dalej beze mnie','Ciche dni','Wycofanie wywołujące winę i niepokój','Miejsce w rozmowie nadal czeka','Nie będę cię prosić i zgadywać, co jest nie tak, ponieważ taka postawa tylko utrudnia normalny kontakt','Wracamy do historii, którą przed chwilą zaczęliśmy przy stole?'],
+ ['granice','Jakbyś się interesował, to byś wiedział','Wyrzut nie wprost','Brak wiedzy uznany za winę','Teraz mam idealną okazję się dowiedzieć','Powiedz wprost albo nie rób wyrzutów, ponieważ nikt nie ma obowiązku domyślać się nieprzekazanych informacji','To co dokładnie zmieniło się u was od ostatniego razu, czego jeszcze nie słyszałem?'],
+ ['granice','Profesor się znalazł','Sarkazm','Wiedza rozmówcy zostaje wyśmiana','Dyżur profesorski kończy się przy deserze','Nie kpij ze mnie, ponieważ używanie wiedzy i faktów nie zasługuje na sarkastyczne docinki','A co ciebie ostatnio najbardziej zainteresowało, skoro już rozmawiamy o ciekawostkach?'],
+ ['granice','Brawo, wreszcie coś ci wyszło','Sarkazm','Pochwała zawiera wyrok o porażkach','Dziękuję za bardzo skromne oklaski','Nie chwal mnie drwiną, ponieważ podważanie moich dotychczasowych wysiłków jest po prostu nieuczciwe','A co tobie ostatnio wyszło najlepiej, z czego jesteś naprawdę zadowolony?'],
+ ['granice','Ciebie to nie dotyczy, bo nie masz dzieci','Deprecjonowanie','Bezdzietność ma odbierać prawo do opinii','Dzieckiem byłem osobiście','Nie odbieraj mi głosu z powodu braku dzieci, ponieważ każdy dorosły ma prawo do własnej opinii na różne tematy','Jak ty sam oceniasz to ze swojej perspektywy rodzica, kiedy już wszyscy się wypowiedzą?'],
+ ['granice','Poczytałaś coś w internecie i już mądra','Deprecjonowanie','Ciekawość i wiedza zostają ośmieszone','Czytanie wciąż rekomenduję','Nie drwij z mojej wiedzy, ponieważ szukanie rzetelnych źródeł i rozwijanie się jest czymś pozytywnym','Jaką książkę albo artykuł ostatnio czytałeś, który dał ci do myślenia?'],
+ ['granice','Kto głosuje na tamtych, nie ma wstępu do tego domu','Polaryzacja','Przynależność zależna od poglądów','Przy drzwiach dziś sprawdzamy tylko buty','Nie zmusisz mnie do deklaracji politycznych przy stole, ponieważ relacje rodzinne nie powinny być warunkowane kartą wyborczą','Jak wam w ogóle minęły tegoroczne przygotowania, zanim zaczęła się kolacja?'],
+ ['granice','Wasze pokolenie nie wie, co to problemy','Uogólnienie pokoleniowe','Cudze trudności zostają z góry unieważnione','Kilka egzemplarzy mamy w zapasie','Nie lekceważ moich problemów, ponieważ inne czasy oznaczają inne wyzwania, a nie ich całkowity brak','Co dla ciebie było największym wyzwaniem, gdy byłaś w moim wieku?'],
+ ['granice','Starych nie ma co słuchać','Uogólnienie pokoleniowe','Wiek uznany za dowód braku racji','Słucham każdego, kto ma argument i przepis','Nie obrażaj starszych przy mnie, ponieważ wiek nie odbiera nikomu prawa do szacunku i głosu','Dziadku, dokończ proszę tę historię, którą zacząłeś przed chwilą'],
+ ['granice','Dopóki jesz opłatek, będziesz się modlić jak wszyscy','Presja światopoglądowa','Udział w tradycji wymusza praktykę religijną','Mogę z szacunkiem pomilczeć','Nie będziesz mnie zmuszać do modlitwy, ponieważ wolność sumienia jest moim podstawowym prawem','Zaczekam spokojnie i zaraz podzielimy się życzeniami przy stole'],
+ ['granice','Kiedyś żony nie dyskutowały','Idealizacja przeszłości','Dawna nierówność przedstawiona jako wzór','Dobrze, że kalendarz poszedł dalej','Nie będziesz mnie uciszać w imię dawnych nierówności, ponieważ partnerstwo wymaga równego głosu obu stron','Wracając do tego, o czym mówiliśmy wcześniej, co było dalej?'],
+ ['granice','Sam powiedz, czy ona nie przesadza','Triangulacja','Świadek zmuszony do wzięcia strony','Jury dziś nie obraduje','Nie będę wybierać strony w waszym sporze, ponieważ to nie jest moja sprawa i nie zamierzam być sędzią','Idę po świeżą herbatę, komu jeszcze dolać do kubka?'],
+ ['granice','Przecież chyba się zgodzisz, że tak się nie robi','Sugerowanie tezy','Pytanie z góry narzuca odpowiedź','Najpierw poproszę o neutralną wersję','Nie zgadzam się na taką narzuconą tezę, ponieważ mam prawo do własnej oceny sytuacji bez wymuszonej zgody','Jakie macie plany na resztę świątecznego tygodnia, które najbardziej was cieszą?'],
+ ['granice','Jak zwykle wiesz lepiej od matki','Sarkazm','Odmienne zdanie wyśmiane zamiast omówione','Czasem wiedzę dzielimy po połowie, jak opłatek','Nie drwij z mojego zdania, ponieważ odmienna opinia jest moim prawem, a nie brakiem szacunku do matki','Opowiedz raczej, jak ty sama zwykle to robisz, mamo?'],
+ ['porown','Psychologia to modna fanaberia, prawdziwa praca to coś konkretnego','Deprecjonowanie osiągnięć','Praca pomocowa zostaje sprowadzona do chwilowej mody','Na szczęście moda na myślenie bywa chwilowa, więc nie musisz się martwić, że cię przytłoczy','Nie podważaj wartości mojego zawodu, ponieważ psychologia wymaga wieloletnich studiów, superwizji i realnej odpowiedzialności za człowieka','A co w twojej pracy najbardziej pomaga odpocząć od zbytniego rozmyślania?'],
+ ['gas','Jak skończyłeś psychologię, to czemu sam masz problemy?','Gaslighting emocjonalny','Zawód ma odbierać prawo do zwykłych ludzkich trudności','Gdyby wiedza leczyła z automatu, to wszyscy po przeczytaniu encyklopedii byliby tu dziś wyjątkowo spokojni','Wykształcenie psychologiczne nie czyni mnie odpornym na emocje ani trudności, dlatego nie wymagaj ode mnie nierealnej doskonałości','A jak ty sam dbasz o siebie w tych rzadkich chwilach, gdy coś jednak idzie nie po twojej myśli?'],
+ ['gas','Pewnie na tych studiach nauczyli cię tylko winić rodziców za wszystko','Racjonalizacja','Obrona przed rozmową przez ośmieszenie edukacji','Spokojnie, większość materiału była o tym, że w rodzinie każdy potrafi znaleźć winnego bez żadnych studiów','Na studiach uczyłem się rozumieć mechanizmy relacji i brać odpowiedzialność za własne wybory, więc nie spłycaj mojej edukacji do takiego zarzutu','Skoro mowa o dawnych latach, jak w twoim domu rodzinnym zwykle rozwiązywano nieporozumienia?'],
+ ['porown','Psycholog to taka droga przyjaciółka do wygadania się','Deprecjonowanie','Specjalistyczna praca zredukowana do plotek przy kawie','Różnica jest taka, że ja nie zdradzam sekretów przy karpiu i nie daję rad, o które nikt nie prosił','Nie sprowadzaj psychoterapii do zwykłej rozmowy towarzyskiej, ponieważ opiera się ona na metodach naukowych, diagnozie i jasnych granicach','A z kim ty sam najbardziej lubisz porozmawiać, mając pewność, że wszystko zostanie między wami?'],
+ ['zycie','Kiedy w końcu pójdziesz na jakieś porządne studia, na przykład prawo albo medycynę?','Presja rozwoju','Wybrany kierunek uznany za niewystarczający','Jak tylko uznam, że w życiu liczy się wyłącznie prestiż na wizytówce, a nie to, co się naprawdę lubi','Jestem zadowolony z ukończonego kierunku i nie zamierzam zmieniać ścieżki zawodowej pod cudze wyobrażenia o prestiżu','Jaki zawód najbardziej robił na tobie wrażenie, gdy sam wybierałeś swoją drogę?'],
+ ['granice','Opowiedz o jakimś najdziwniejszym pacjencie, przecież nikt się nie dowie','Naruszenie prywatności','Nakłanianie do złamania tajemnicy zawodowej jako rozrywki','Gdybym lubił rozpowiadać cudze historie przy stole, to nie musiałbym chodzić na studia, wystarczyłoby posłuchać rodziny','Nie opowiadam o pacjentach ani o ich sprawach, ponieważ obowiązuje mnie bezwzględna tajemnica zawodowa i etyka','A jaka historia z twojego otoczenia najbardziej przyciągnęła ostatnio uwagę gości przy stole?'],
+ ['gas','Jakieś lęki? Kiedyś ludzie pracowali w polu i nie mieli czasu na takie głupoty','Minimalizowanie','Cierpienie psychiczne uznane za wymysł z nadmiaru wolnego czasu','Racja, kiedyś w polu nie było czasu na lęki, za to świetnie się sprawdzało zamiatanie problemów pod dywan','Lęk jest realnym zaburzeniem zdrowotnym, a nie wymysłem wynikającym z nudy, dlatego nie bagatelizuj ludzkiego cierpienia','A jakie codzienne zajęcie najlepiej pomaga ci dzisiaj zająć ręce, żeby nie myśleć za dużo?'],
+ ['szantaz','Przeanalizuj teraz wujka, na pewno coś z nim jest nie tak','Triangulacja','Wciąganie specjalisty w rolę sędziego przy stole','Zostawiam analizę wujka osobom, które i tak już od godziny wydają wyroki przy stole bez żadnego dyplomu','Nie diagnozuję nikogo z rodziny ani gości przy stole, ponieważ jest to nieetyczne i nie służy naszym relacjom','Wujku, opowiedz raczej, jak minął ci ten rok z dala od rodzinnych komentarzy'],
+ ['bierna','Teraz już pewnie nas wszystkich diagnozujesz przy tym stole','Sarkazm','Wyśmianie zawodu pod pozorem żartu o inwigilacji','Spokojnie, do zauważenia pewnych rzeczy przy tym stole naprawdę nie potrzeba pięciu lat studiów','Przestań drwić z mojej pracy takim komentarzem, bo przyjechałem tu spędzić czas z rodziną, a nie prowadzić obserwację','Skoro jesteśmy przy wrażeniach ze stołu, na którą potrawę najbardziej zwracasz dziś uwagę?'],
+ ['szantaz','Tyle lat studiów, a nawet własnej matce nie potrafisz pomóc','Wbudowane poczucie winy','Zarzut o brak skuteczności wymierzony w rolę dziecka','Wiesz, nawet najlepszy specjalista nie pomoże komuś, kto przyszedł po potwierdzenie własnej racji, a nie po zmianę','Nie jestem terapeutą własnej rodziny i zgodnie z zasadami zawodu nie wolno mi pełnić takiej roli wobec bliskich','A z kim najlepiej ci się rozmawia, gdy najbardziej zależy ci na spokojnym wysłuchaniu?'],
+ ['szantaz','Zrobiłeś ze mnie toksycznego rodzica, a ja ci dałem dach nad głową','Dług wdzięczności','Obraza za nazywanie zachowań użyta jako szantaż przeszłością','Dach doceniam, choć wiesz, że w środku pod tym dachem też przydaje się czasem trochę świeżego powietrza','Zapewnienie podstawowych warunków życia jest obowiązkiem rodzica i nie wyklucza rozmowy o zachowaniach, które mnie ranią','Jak ty wspominasz czas, gdy wreszcie urządzałeś własne miejsce po swojemu?'],
+ ['pol','Terapia to tylko sposób, żeby uciec od odpowiedzialności za swoje błędy','Sugerowanie tezy','Narzucenie uproszczonej oceny leczenia bez wiedzy','Ciekawe podejście, bo z mojego doświadczenia najłatwiej uciec od odpowiedzialności, po prostu nie chodząc na terapię','Psychoterapia uczy właśnie brania odpowiedzialności za własne decyzje i zmiany nawyków, więc nie zgadzam się z takim uproszczeniem','A co tobie samemu zwykle najbardziej ułatwia szybkie zamknięcie trudniejszych spraw?'],
+ ['porown','Jak taki młody człowiek może komuś doradzać w życiu?','Deprecjonowanie','Wiek wykorzystany jako jedyna miara kompetencji','Na szczęście w tym zawodzie liczy się to, czy się uczyło słuchać, a nie ile lat się powtarza te same błędy','Psycholog nie udziela życiowych porad na podstawie wieku, tylko pracuje w oparciu o rzetelne metody, superwizję i wykształcenie','Która z życiowych lekcji sprzed lat okazała się dla ciebie najbardziej nieoczywista?'],
+ ['gas','Nie potrzebuję psychologa, ja po prostu mówię, jak jest','Racjonalizacja','Usprawiedliwianie braku autorefleksji rzekomą szczerością','Rzeczywiście, rzadko spotyka się kogoś z taką pewnością, że jego własne zdanie jest wersją ostateczną','Nikt nie zmusza cię do wizyty u specjalisty, ale mówienie wszystkiego bez zastanowienia nie jest równoznaczne z dojrzałością emocjonalną','A kto w twoim otoczeniu równie dobrze znosi taką bezpośrednią szczerość?'],
+ ['bierna','Tylko uważaj, żeby ci od tego słuchania wariatów nie odbiło','Ukryta krytyka','Stygmatyzacja pacjentów połączona z docinkiem wobec zawodu','Nie martw się, na co dzień mam świetny trening odporności właśnie tutaj','Nie mów o ludziach w kryzysie w tak obraźliwy sposób i nie podważaj mojej stabilności takimi uwagami','A gdzie ty sam najlepiej ładujesz baterie po głośniejszych spotkaniach?'],
+ ['szantaz','Na pewno mnie obgadujesz na swojej terapii','Wzbudzanie poczucia winy','Przerzucanie odpowiedzialności za cudzą niepewność na prawo do leczenia','Doceniam, że tak wysoko cenisz swoją rolę, ale zwykle rozmawiamy tam o ważniejszych rzeczach','Przebieg mojej terapii jest całkowicie prywatny i służy mojemu zdrowiu, a nie ocenianiu czy obgadywaniu kogokolwiek','Co ciekawego pochłaniało cię ostatnio na tyle, że czas szybciej mijał?'],
+ ['pol','Kiedyś nie było depresji, tylko zwykłe lenistwo','Idealizacja przeszłości','Unieważnienie choroby przez nostalgię i stereotyp','Ciekawe, jak wygodnie jest nazwać cudzy problem lenistwem, kiedy samemu nie trzeba się nad nim pochylać','Depresja istniała zawsze, tylko dawniej nie potrafiono jej właściwie diagnozować i nazywać, dlatego nie przyjmuję takiego uogólnienia','Jakie inne dawne przekonania zmieniły się z czasem najbardziej na twoich oczach?'],
+ ['gas','W naszej rodzinie nikt nie potrzebuje żadnej diagnozy','Gaslighting','Zbiorowy mit rodzinny zamykający drogę do pomocy','Oczywiście, u nas przecież wszystko działa idealnie, wystarczy tylko nie zadawać niewygodnych pytań','Taka deklaracja nie zmienia faktów ani tego, co przeżywają poszczególni członkowie rodziny, więc nie zamykaj innym prawa do szukania wsparcia','Skoro o rodzinnej atmosferze mowa, które święta sprzed lat wspominasz jako najspokojniejsze?'],
+ ['porown','Płacą ci za to, że tylko siedzisz i kiwasz głową?','Deprecjonowanie osiągnięć','Sprowadzenie złożonego procesu klinicznego do gestu','Jak widać, samo siedzenie i nieprzerywanie innym potrafi być dziś luksusem wartym swojej ceny','Moja praca wymaga ciągłej koncentracji, wiedzy diagnostycznej i regularnego szkolenia, dlatego nie zgadzam się na takie ośmieszanie','A jaka umiejętność okazuje się dziś najbardziej niedoceniana w twoim otoczeniu?'],
+ ['bierna','Zamiast mówić o granicach, pomóż wreszcie w kuchni','Pasywna agresja','Ośmieszenie pojęcia psychologicznego zamiast prostej prośby','Chętnie pomogę, jak tylko przejdziemy z aluzji na zwykłe ludzkie prośby','Nie drwij z tego, jak dbam o szacunek w rozmowie, a jeśli potrzebujesz konkretnej pomocy, po prostu mnie o nią poproś','Które zadanie w kuchni najłatwiej przekazać komuś bez długich tłumaczeń?'],
+ ['bierna','Chyba nie zamierzasz mi tu teraz stawiać diagnozy jak w tych książkach?','Sarkazm','Atak wyprzedzający ośmieszający wiedzę fachową','Spokojnie, wolę dziś nie psuć nikomu niespodzianki i po prostu zjeść kolację','Nie mam takiego zamiaru i nie podoba mi się ten ironiczny ton, bo nie przyjechałem tu wykonywać swojej pracy','A po jaką lekturę ostatnio sam chętniej sięgnąłeś w wolnym czasie?'],
+ ['pol','Dzieci z dawnych lat jakoś sobie radziły bez twoich teorii','Idealizacja przeszłości','Porównywanie epok w celu unieważnienia współczesnej wiedzy','To prawda, radziły sobie na tyle świetnie, że teraz całe pokolenie dziękuje za to na terapii','Każde pokolenie niosło swoje trudności, a współczesna psychologia pozwala lepiej wspierać rozwój zamiast powielać stare błędy','Jakie wspomnienie ze swojego dzieciństwa uważasz dziś za najbardziej pouczające?'],
+ ['bierna','Mówisz jak z podręcznika, przestań się tak mądrzyć','Sarkazm','Uderzenie w sposób wyrażania się zamiast w treść argumentu','Rzeczywiście, używanie precyzyjnych słów zamiast krzyku potrafi czasem brzmieć obco','Nie mówię z podręcznika, tylko wyrażam własne zdanie w spokojny sposób i oczekuję, że nie będziesz tego wyśmiewać','Jaki temat wolisz omawiać w luźniejszej atmosferze, bez szukania dokładnych słów?'],
+ ['bierna','Jeśli naprawdę byłbyś dobrym psychologiem, to byś wiedział, o co mi chodzi','Komunikacja nie wprost','Wykorzystanie zawodu do wymuszenia zgadywania','Gdybym czytał w myślach, to już dawno siedziałbym przy innym stole','Wykształcenie psychologiczne nie daje umiejętności czytania w myślach, więc jeśli czegoś chcesz, powiedz to wprost','A z kim w swoim życiu rozumiesz się najczęściej niemal bez słów?'],
+ ['porown','Kolega po informatyce zarabia trzy razy więcej od ciebie','Porównanie społeczne','Zredukowanie wartości pracy do wysokości pensji','To prawda, choć z drugiej strony on naprawia błędy w kodzie, a nie to, co ludzie wynieśli z domu','Nie porównuj moich zarobków z inną branżą, ponieważ wybrałem zawód zgodny z moimi zainteresowaniami i wartościami','A co poza samą wypłatą najbardziej liczyło się dla ciebie w pierwszej pracy?'],
+ ['szantaz','Powiedz szczerze, co o tym myśli ojciec, jako specjalista od ludzi','Triangulacja','Wykorzystanie tytułu zawodowego do wciągnięcia w spór rodziców','Nie będę zgadywać, skoro sam zainteresowany siedzi metr dalej i można go zapytać bez pośredników','Nie będę tłumaczyć intencji ojca ani stawać między wami, ponieważ tę rozmowę musicie przeprowadzić bezpośrednio','Skoro wszyscy jesteśmy przy jednym stole, kiedy ostatnio rozmawialiście dłużej we dwoje?'],
+ ['gas','Teraz wszystko nazywacie traumą, nawet zwykłą kłótnię','Minimalizowanie','Ośmieszenie terminologii klinicznej przez skrajny przykład','Różnica między kłótnią a traumą jest prosta, po kłótni ludzie potrafią przeprosić i nie udawać, że nic się nie stało','Wiem, czym różni się kłótnia od doświadczenia traumatycznego, i nie bagatelizuj poważnych pojęć dlatego, że bywają nadużywane w sieci','A jakie nowe określenie z internetu najbardziej cię ostatnio zaskoczyło?'],
+ ['gas','Przez te twoje studia zrobiłeś się strasznie wrażliwy','Gaslighting emocjonalny','Nazwanie większej samoświadomości wadą charakteru','To nie studia, po prostu kiedyś łatwiej było wam mówić cokolwiek, bo nikt nie zwracał na to uwagi','Nie stałem się nadwrażliwy, tylko nauczyłem się rozpoznawać i nazywać brak szacunku, na który wcześniej milczałem','A co ciebie samego potrafi dziś naprawdę poruszyć w rozmowie z bliskimi?'],
+ ['granice','Najpierw ogarnij własne życie, zanim zaczniesz leczyć innych','Niechciana ocena','Ad hominem uderzający w kompetencje zawodowe','Cieszę się, że tak uważnie śledzisz moje postępy, choć w swoim tempie radzę sobie całkiem nieźle','Moje życie prywatne jest moją sprawą i nie masz podstaw oceniać moich kompetencji zawodowych w ten sposób','A jaki własny cel z tego roku udało ci się doprowadzić do końca bez żadnych przeszkód?'],
+ ['pol','Psychologowie to największe szarlatany i naciągacze','Polaryzacja','Czołowy atak uogólniający na całą grupę zawodową','Zawsze podziwiam taką pewność siebie u osób, które nie miały okazji tego sprawdzić, ale wszystko wiedzą najlepiej','Nie przyjmuję tak krzywdzącego uogólnienia wobec mojego zawodu, bo rzetelna psychologia opiera się na badaniach i standardach etycznych','A do jakich źródeł sam zaglądasz najchętniej, gdy chcesz wyrobić sobie zdanie na nowy temat?'],
+ ['granice','U nas w domu zawsze się mówiło wprost, bez tego twojego psychologicznego bełkotu','Krytyka zachowania','Odrzucenie kulturalnego komunikowania potrzeb','To prawda, u nas mówiło się tak wprost, że potem przez tydzień nikt się do siebie nie odzywał','To, co nazywasz bełkotem, jest po prostu spokojnym mówieniem o swoich potrzebach i granicach, bez atakowania drugiej strony','A jakiej rozmowy sprzed lat najlepiej ci się słuchało mimo różnicy zdań?'],
+ ['granice','Może załatwisz mi receptę na jakieś leki na sen?','Naruszenie prywatności','Mylenie ról zawodowych i proszenie o nielegalną przysługę','Recept nie wypisuję, ale mogę polecić coś prostszego, wystarczy przed snem nie analizować przy stole cudzego życia','Nie mam uprawnień do wypisywania recept ani stawiania rodzinnych diagnoz, więc w tej sprawie musisz udać się do lekarza','A co najlepiej pozwala ci wieczorem wyciszyć głowę przed położeniem się spać?'],
+ ['szantaz','Tylko nie zaczynaj znowu o emocjach, zepsujesz całą kolację','Wzbudzanie poczucia winy','Uciszenie rozmowy przez oskarżenie o psucie świąt','Faktycznie, byłoby strasznie, gdybyśmy choć raz przy Wigilii powiedzieli, co naprawdę czujemy','Nie psuję kolacji, mówiąc o tym, co czuję, i nie będę uciszać się tylko po to, by utrzymać pozory spokoju','Skoro o dobrym nastroju mowa, która potrawa najbardziej poprawia ci dziś humor?'],
+ ['bierna','Jak się nie zgadzasz, to zaraz powiesz, że stosuję manipulację','Pasywna agresja','Wyprzedzająca ironia zamykająca przestrzeń na sprzeciw','Spokojnie, nie musisz się tłumaczyć na zapas, sama różnica zdań mi jeszcze nie przeszkadza','Nie nazywam każdej różnicy zdań manipulacją, tylko wskazuję konkretne zachowania, które naruszają moje granice','A w jakiej sprawie ostatnio najłatwiej było ci przyjąć inny punkt widzenia?'],
+ ['pol','Mój spowiednik daje lepsze rady i jeszcze za darmo','Presja światopoglądowa','Przeciwstawienie religii opiece psychologicznej','Każdy wybiera taką formę wsparcia, w której najlepiej czuje się z tym, że nie musi niczego zmieniać','Szanuję twoje źródło wsparcia, ale opieka psychologiczna i posługa religijna to zupełnie różne obszary, których nie ma sensu porównywać','A jaka rozmowa z kimś życzliwym najbardziej zapadła ci w pamięć w tym roku?'],
+ ['szantaz','Płaciłem za twoje studia, a ty teraz mnie oceniasz','Dług wdzięczności','Wypominanie finansowania nauki jako blokada dla granic','Wychodzi na to, że inwestycja się zwróciła, skoro w końcu potrafię nazwać to, co tu się dzieje','Wsparcie finansowe podczas studiów nie oznacza rezygnacji z prawa do własnych obserwacji ani do stawiania granic w relacji','A jak sam wspominasz moment, gdy po raz pierwszy stanąłeś finansowo na własnych nogach?'],
+ ['granice','Zostałeś psychologiem pewnie dlatego, że sam masz nie po kolei w głowie','Niechciana ocena','Stygmatyzująca insynuacja dotycząca zdrowia psychicznego','Fascynujące, jak często tę teorię powtarzają osoby, które najbardziej boją się własnego lustra','Nie życzę sobie takich insynuacji pod moim adresem, ponieważ wybór zawodu wynikający z ciekawości człowieka nie uprawnia do obrażania mnie','A co ciebie samego najbardziej pociągało, gdy wybierałeś swoje główne zajęcie?'],
+ ['gas','Za dużo analizujesz, zamiast po prostu być normalnym człowiekiem','Gaslighting','Podważanie refleksyjności jako nienormalnej','Czasem lepiej trochę poanalizować, niż przez całe życie udawać, że powtarzanie tych samych błędów to normalność','Zastanawianie się nad relacjami nie jest wadą ani nienormalnością, dlatego nie zamierzam rezygnować z uważności na siebie i innych','A co pozwala ci najbardziej odetchnąć od ciągłego pośpiechu w ciągu tygodnia?'],
+ ['porown','Twoja kuzynka skończyła studia i przynajmniej ma pracę w korporacji','Porównanie w rodzinie','Kreowanie wyższości jednej ścieżki zawodowej nad drugą','Zawsze dobrze wiedzieć, że w rodzinie nadal mierzymy szczęście rozmiarem firmowego logo','Nie porównuj mnie z kuzynką, ponieważ każdy z nas świadomie wybrał inną drogę zawodową i różne kryteria satysfakcji','Dawno o niej nie słyszałem, jak w ogóle znajduje czas na odpoczynek przy takiej pracy?'],
+ ['zycie','Po co ci jeszcze jakaś szkoła psychoterapii, mało ci dyplomów?','Deprecjonowanie osiągnięć','Kwestionowanie sensu dalszego kształcenia zawodowego','Wiesz, niektórzy wolą się uczyć całe życie, zamiast zatrzymać się na wiedzy sprzed dwudziestu lat','Szkoła psychoterapii jest niezbędnym etapem rozwoju i zdobywania uprawnień w tym zawodzie, dlatego traktuję ją jako ważną inwestycję','A jakiej nowej umiejętności sam chętnie byś jeszcze spróbował w nadchodzącym roku?']
+],
+
+
+ ranks:[[0,'Spokojnie'],[4,'Lekkie napięcie'],[12,'Strefa zagrożenia'],[30,'Ocalały z Wigilii']],
+ key:'wigilia-v10'
+};
+
+/* forma oddziaływania i opis dla każdego mechanizmu */
+const EXPL={
+ "Narzucanie norm": [
+  "Presja i przymus",
+  "Nadawca przedstawia własny scenariusz życia jako obowiązujący standard (presja normatywna). Akceptację uzależnia od jego spełnienia, co uderza w potrzebę autonomii i sprzyja wstydowi lub oporowi (reaktancji)."
+ ],
+ "Presja czasu": [
+  "Presja i przymus",
+  "„Tykający zegar” wytwarza sztuczną pilność i wzbudza lęk zamiast wspierać decyzję. Ignoruje niepłodność, poronienia, sytuację życiową i świadomą bezdzietność, więc może trafić w doświadczoną stratę."
+ ],
+ "Straszenie samotnością": [
+  "Manipulacja emocjonalna",
+  "To apel do lęku: czarny scenariusz ma wymusić decyzję bez rzetelnych argumentów. Sprowadza bliskich, w tym dzieci, do roli zabezpieczenia na starość."
+ ],
+ "Narzucanie modelu rodziny": [
+  "Presja i przymus",
+  "Nadawca przypisuje sobie prawo do planowania cudzej prokreacji i ocenia jej wynik. Stereotyp o jedynakach służy tu za nacisk, a pytanie narusza jedną z najbardziej intymnych granic."
+ ],
+ "Presja ekonomiczna": [
+  "Presja i przymus",
+  "Status majątkowy zostaje potraktowany jako miara dojrzałości. Pominięcie cen, dochodów i nierównego startu przypisuje winę wyłącznie osobie (błąd atrybucji), wzmacniając wstyd."
+ ],
+ "Gaslighting dotyczący więzi": [
+  "Gaslighting",
+  "Ważna relacja zostaje uznana za nieprawdziwą lub mniej wartą. Nadawca rozstrzyga za odbiorcę, co ten ma prawo czuć, i odbiera mu uznanie dla przywiązania oraz ewentualnej żałoby."
+ ],
+ "Naruszenie prywatności": [
+  "Naruszanie granic",
+  "Intruzywne pytanie zadane publicznie tworzy przymus odpowiedzi: odmowa wygląda na ukrywanie czegoś. Zdobyta informacja łatwo staje się materiałem do ocen i porównań."
+ ],
+ "Porównanie społeczne": [
+  "Poniżanie i krytyka",
+  "Porównanie w górę z wybiórczo dobranym wzorem pomija koszty jego sukcesu i różnice startu. Nie motywuje do konkretnego działania, a komunikuje: „jesteś gorszy”."
+ ],
+ "Deprecjonowanie osiągnięć": [
+  "Poniżanie i krytyka",
+  "Nadawca odmawia wartości temu, co odbiorca już zrobił, i przesuwa poprzeczkę. Powtarzane osłabia poczucie własnej skuteczności i utrwala przekonanie, że żaden wynik nie wystarczy."
+ ],
+ "Porównanie w rodzinie": [
+  "Poniżanie i krytyka",
+  "Faworyzowanie jednego dziecka ustawia rodzeństwo jako rywali i przypina im etykiety. Takie zróżnicowane traktowanie wiąże się z gorszymi relacjami rodzeństwa, także w dorosłości."
+ ],
+ "Komentowanie ciała": [
+  "Poniżanie i krytyka",
+  "To uprzedmiotawiająca ocena ciała, a przy krytyce wagi — body shaming. Nie ma wartości zdrowotnej bez prośby o nią; nasila samouprzedmiotowienie i wstyd oraz może szkodzić osobom z trudnościami wokół jedzenia."
+ ],
+ "Przymus jedzenia": [
+  "Presja i przymus",
+  "Jedzenie staje się dowodem miłości, a odmowa obrazą. Nacisk uczy przekraczania sygnałów sytości dla cudzych emocji i lekceważy zdrowie oraz prawo do decydowania o własnym ciele."
+ ],
+ "Niechciana ocena": [
+  "Poniżanie i krytyka",
+  "Nieproszony osąd ustawia nadawcę w roli sędziego. Dotyczy autoekspresji, nie daje informacji do wykorzystania i przy świadkach działa zawstydzająco."
+ ],
+ "Kontrola": [
+  "Kontrola",
+  "Żądanie wglądu w telefon lub kontakty to kontrola intruzywna. Zakłada, że dorosła osoba musi udowadniać niewinność, a odmowę przedstawia jako podejrzaną."
+ ],
+ "Krytyka zachowania": [
+  "Poniżanie i krytyka",
+  "Nadawca atakuje nawyk, zamiast nazwać potrzebę, np. „chcę z tobą porozmawiać”. Pomija przyczynę zachowania, więc wywołuje obronę, nie kontakt."
+ ],
+ "Komentowanie jedzenia": [
+  "Naruszanie granic",
+  "Publiczna kontrola talerza podważa prawo do decydowania o diecie. Może wymuszać ujawnienie choroby lub przekonań i nasilać lęk u osób z zaburzeniami odżywiania."
+ ],
+ "Przymus alkoholu": [
+  "Presja i przymus",
+  "To nacisk społeczny, w którym przynależność i szacunek dla gospodarza zostają uzależnione od spożycia alkoholu. Odmowa bywa ponawiana, wyśmiewana lub traktowana jak afront, co odbiera swobodę wyboru. Ryzyko jest realne zwłaszcza dla osób z uzależnieniem (nawrót), w ciąży, przyjmujących leki i kierowców; nikt nie musi podawać powodu odmowy."
+ ],
+ "Naruszenie granic fizycznych": [
+  "Naruszanie granic",
+  "Dotyk bez zgody narusza autonomię cielesną. Wymuszany na dziecku uczy, że uprzejmość wobec dorosłego jest ważniejsza niż własne „nie”, co osłabia umiejętność ochrony siebie."
+ ],
+ "Wbudowane poczucie winy": [
+  "Manipulacja emocjonalna",
+  "Prośba jest tak zbudowana, że odmowa oznacza zadanie bólu. Nadawca przerzuca odpowiedzialność za swój nastrój na odbiorcę i wymusza uległość bez otwartego żądania."
+ ],
+ "Dług wdzięczności": [
+  "Manipulacja emocjonalna",
+  "Opieka rodzicielska zostaje przekształcona w transakcję z odroczoną płatnością. Taka warunkowa życzliwość sugeruje, że autonomia jest zdradą, a długu nie da się spłacić."
+ ],
+ "Triangulacja": [
+  "Manipulacja emocjonalna",
+  "Konflikt dwóch osób zostaje przeniesiony na trzecią: posłańca, sędziego lub sojusznika. Nadawca unika bezpośredniej rozmowy, a pośrednik wpada w konflikt lojalności."
+ ],
+ "Parentyfikacja": [
+  "Manipulacja emocjonalna",
+  "Parentyfikacja emocjonalna to odwrócenie ról: dziecko ma regulować emocje rodzica i być jego powiernikiem. Obciąża je ponad miarę, niszczy relację z drugim rodzicem i uczy pomijania siebie."
+ ],
+ "Wzbudzanie poczucia winy": [
+  "Manipulacja emocjonalna",
+  "Zwykła decyzja zostaje nazwana krzywdą, by ją cofnąć (indukowanie winy). To forma kontroli psychologicznej: odbiorca ma czuć się odpowiedzialny za cudze rozczarowanie."
+ ],
+ "Szantaż emocjonalny": [
+  "Manipulacja emocjonalna",
+  "Żądanie łączy się z karą uczuciową: obrazą, wycofaniem miłości lub zarzutem, że ktoś nie kocha. S. Forward opisuje tu nacisk przez strach, zobowiązanie i winę; ustąpienie wzmacnia ten wzorzec."
+ ],
+ "Gaslighting emocjonalny": [
+  "Gaslighting",
+  "Emocja odbiorcy zostaje ogłoszona błędną lub przesadną, więc spór przenosi się z zachowania nadawcy na „wadę” odbiorcy. Powtarzane sprzyja samokwestionowaniu i trudnościom w regulacji emocji."
+ ],
+ "Gaslighting": [
+  "Gaslighting",
+  "Nadawca podważa pamięć, percepcję lub prawo do reakcji i narzuca własną wersję zdarzeń. O gaslightingu w ścisłym sensie mówimy przy uporczywym wzorcu, który prowadzi do zwątpienia we własny osąd i uzależnienia od wersji sprawcy."
+ ],
+ "Minimalizowanie": [
+  "Gaslighting",
+  "Skala krzywdy zostaje zaniżona, zwykle przez porównanie lub „nic się nie stało”. Zwalnia to nadawcę z odpowiedzialności i zniechęca odbiorcę do szukania wsparcia."
+ ],
+ "Polaryzacja": [
+  "Agresja słowna i światopoglądowa",
+  "Złożony problem zostaje zredukowany do „my kontra oni”. Rozmówca ma zadeklarować lojalność, a nie argumentować, co sprzyja wrogości i przypisywaniu złych intencji."
+ ],
+ "Uogólnienie pokoleniowe": [
+  "Agresja słowna i światopoglądowa",
+  "Stereotyp wiekowy (ageizm) zastępuje argument. Przypisuje całej grupie niekompetencję i zamyka rozmowę, zanim odbiorca się odezwie."
+ ],
+ "Presja światopoglądowa": [
+  "Presja i przymus",
+  "Nadawca nadzoruje praktyki lub przekonania i uzależnia od nich akceptację. Narusza wolność sumienia i skłania do konformizmu pozornego, czyli udawania zgody."
+ ],
+ "Deprecjonowanie": [
+  "Poniżanie i krytyka",
+  "Atak na źródło lub osobę (ad hominem) pozwala pominąć treść argumentu. Odmawia odbiorcy zdolności do samodzielnego myślenia."
+ ],
+ "Idealizacja przeszłości": [
+  "Agresja słowna i światopoglądowa",
+  "Wybiórcza pamięć upiększa dawne czasy i pomija ich koszty. Jako narzędzie nacisku przedstawia współczesne wybory jako upadek norm; sama nostalgia nie jest agresją."
+ ],
+ "Sugerowanie tezy": [
+  "Agresja słowna i światopoglądowa",
+  "Niejasne „wiadomo, jak jest” zakłada zgodę, której nikt nie wyraził. Nadawca wciąga w spór, a może wyprzeć się tezy, gdy ktoś ją podważy."
+ ],
+ "Komunikacja nie wprost": [
+  "Agresja bierna",
+  "Oczekiwanie ukryte w aluzji zmusza odbiorcę do zgadywania. Nadawca unika ryzyka odmowy, a za „niedomyślność” obarcza winą drugą stronę."
+ ],
+ "Męczeństwo": [
+  "Manipulacja emocjonalna",
+  "Ostentacyjne poświęcenie, połączone z odrzuceniem pomocy, tworzy moralną przewagę. Odbiorca pozostaje winny niezależnie od tego, czy pomaga, czy odpoczywa."
+ ],
+ "Ukryta krytyka": [
+  "Agresja bierna",
+  "Przytyk opakowany w komplement rani, a jednocześnie pozwala zaprzeczyć intencji. Reakcja odbiorcy bywa potem przedstawiana jako przewrażliwienie."
+ ],
+ "Pasywna agresja": [
+  "Agresja bierna",
+  "Wrogość zostaje wyrażona okrężnie: ironią, przytykiem lub pozorną zgodą. Nadawca wyładowuje złość bez nazwania potrzeby i bez gotowości do rozwiązania konfliktu."
+ ],
+ "Ciche dni": [
+  "Agresja bierna",
+  "Demonstracyjne milczenie i zaprzeczanie urazie to forma ostracyzmu. Zagraża potrzebie przynależności i poczuciu kontroli; różni się od otwarcie zapowiedzianej przerwy na ochłonięcie."
+ ],
+ "Robienie z siebie ofiary": [
+  "Manipulacja emocjonalna",
+  "Nadawca odwraca role: z autora zarzutu staje się poszkodowanym. Odbiorca porzuca temat, by pocieszać i zapewniać o lojalności."
+ ],
+ "Uogólnienie": [
+  "Poniżanie i krytyka",
+  "Kwantyfikatory „zawsze”, „wszyscy” i „tylko ty” zmieniają sytuację w cechę charakteru. To nadmierna generalizacja, której nie da się konstruktywnie naprawić."
+ ],
+ "Zawoalowana groźba": [
+  "Manipulacja emocjonalna",
+  "Zapowiedź żalu lub zerwania kontaktu ma zastraszyć bez otwartej groźby. Niejasność utrzymuje niepewność i pozwala nadawcy twierdzić, że tylko się martwi."
+ ],
+ "Presja rozwoju": [
+  "Presja i przymus",
+  "Obecne kompetencje są z góry uznane za niewystarczające. To warunkowa akceptacja: szacunek ma przyjść dopiero po kolejnym dyplomie, co sprzyja perfekcjonizmowi."
+ ],
+ "Deprecjonowanie pasji": [
+  "Poniżanie i krytyka",
+  "Zainteresowania zostają uznane za infantylne, bo nie przynoszą statusu ani dochodu. Uderza to w tożsamość i odbiera wartość odpoczynkowi, który chroni przed wyczerpaniem."
+ ],
+ "Krytyka wsteczna": [
+  "Poniżanie i krytyka",
+  "Ocena korzysta z wiedzy niedostępnej w chwili decyzji (błąd wiedzy po fakcie). Niczego nie naprawia, a sugeruje, że skutek był oczywisty i zawiniony."
+ ],
+ "Komentowanie wyglądu": [
+  "Poniżanie i krytyka",
+  "Uwaga o oznakach zmęczenia sprowadza osobę do wyglądu, nawet gdy udaje troskę. Troskę wyraża prywatne pytanie o samopoczucie, nie publiczna diagnoza twarzy."
+ ],
+ "Kontrola ciała": [
+  "Kontrola",
+  "Instruowanie dorosłego, jak ma siedzieć, to mikrozarządzanie jego ciałem. Infantylizuje, zawstydza i ustanawia hierarchię przy stole."
+ ],
+ "Kontrola przestrzeni": [
+  "Kontrola",
+  "Oskarżycielskie „kto ci pozwolił” traktuje drobne działanie jak wykroczenie. Demonstruje władzę nad przestrzenią i wyklucza odbiorcę z grona domowników."
+ ],
+ "Wymuszanie uległości": [
+  "Presja i przymus",
+  "Hasło „dla świętego spokoju” nagradza ustępowanie, a sprzeciw czyni winnym konfliktu. Chroni naciskającego i utrwala samouciszanie."
+ ],
+ "Racjonalizacja": [
+  "Gaslighting",
+  "Raniąca ocena zostaje usprawiedliwiona szczerością lub pomocą. Intencja ma usunąć skutek, a protest odbiorcy zostaje przedstawiony jako ucieczka od prawdy."
+ ],
+ "Wyrzut nie wprost": [
+  "Agresja bierna",
+  "Tęsknota za kontaktem przybiera postać oskarżenia o zaniedbywanie rodziny. Zamiast zaprosić, nadawca wzbudza winę, co zwykle zwiększa dystans."
+ ],
+ "Sarkazm": [
+  "Agresja bierna",
+  "Wrogi sarkazm ośmiesza rozmówcę i daje nadawcy furtkę „to był żart”. Jako wyraz pogardy należy, według J. Gottmana, do zachowań szczególnie niszczących relacje."
+ ]
+};
+
+/* jedyny podział: formy oddziaływania (nazwa: zalecenie) */
+const FORMS={
+ "Presja i przymus": "Dzień bez planowania czegokolwiek",
+ "Manipulacja emocjonalna": "2 h ciszy w lesie i podwójny sernik",
+ "Gaslighting": "Spisanie faktów i rozmowa z kimś zaufanym",
+ "Poniżanie i krytyka": "Coś, w czym czujesz się dobrze, i zero porównań",
+ "Naruszanie granic": "Dres, koc i czas tylko dla siebie",
+ "Kontrola": "Popołudnie, w którym o wszystkim decydujesz samodzielnie",
+ "Agresja bierna": "Długa kąpiel i zero domysłów",
+ "Agresja słowna i światopoglądowa": "24 h bez wiadomości i sporów"
+};
+
+/* ===== stan i walidacja ===== */
+const $=id=>document.getElementById(id);
+const fresh=()=>({hits:{},assertive:0});
+let state=fresh(),filter='all',query='',savedScroll=0;
+const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
+/* jedna walidacja dla localStorage i importu */
+function sanitize(p){
+ const out=fresh();
+ if(!isObj(p))return out;
+ const seen=new Set(CONFIG.items.map(i=>i[1].toLowerCase()));
+ if(isObj(p.hits))for(const [k,v] of Object.entries(p.hits))
+  if(Number.isInteger(v)&&v>0&&seen.has(k.toLowerCase()))out.hits[k]=v;
+ if(Number.isInteger(p.assertive)&&p.assertive>0)out.assertive=p.assertive;
+ return out;
+}
+try{state=sanitize(JSON.parse(localStorage.getItem(CONFIG.key)))}catch(e){}
+const save=()=>{try{localStorage.setItem(CONFIG.key,JSON.stringify(state))}catch(e){}};
+
+/* model budowany tylko przy zmianie listy haseł */
+let items=[];
+function build(){
+ items=CONFIG.items.map(([cat,text,mech,why,...r])=>{
+  const m=mech||CONFIG.cats[cat].m;
+  return{cat:EXPL[m][0],text,mech:m,why,r,key:norm(text+' '+m+' '+EXPL[m][0]),get n(){return has(state.hits,text)?state.hits[text]:0}};
+ });
+}
+
+function stats(){
+ const by={};let total=0,mvp,hitCount=0;
+ for(const i of items){
+  const n=i.n;
+  if(!n)continue;
+  hitCount++;total+=n;by[i.cat]=(by[i.cat]||0)+n;
+  if(!mvp||n>mvp.n)mvp=i;
+ }
+ const top=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+ const pct=n=>total?Math.round(n/total*100):0;
+ return{
+  total,hitCount,mvp,assertive:state.assertive,
+  points:total*CONFIG.points+state.assertive*CONFIG.assertBonus,
+  rank:CONFIG.ranks.filter(r=>total>=r[0]).pop()[1],
+  cat:top&&top[0],
+  pct:top?pct(top[1]):0,
+  tip:top?FORMS[top[0]]:'Ciesz się spokojem',
+  breakdown:Object.keys(FORMS).map(k=>({k,name:k,count:by[k]||0,pct:pct(by[k]||0)})).sort((a,b)=>b.count-a.count)
+ };
+}
+
+/* ===== widok ===== */
+const el=(tag,text,props)=>Object.assign(document.createElement(tag),{textContent:text||''},props);
+const tabs=new Map(),rows=new Map();
+const emptyMsg=el('p','Brak wyników',{className:'empty',hidden:true});
+for(const [k,label] of [['all','Wszystko'],['hits','Trafione'],...Object.keys(FORMS).map(k=>[k,k])]){
+ const b=el('button',label,{type:'button',onclick:()=>{filter=k;update()}});
+ tabs.set(k,b);$('filters').append(b);
+}
+function renderList(){
+ build();rows.clear();
+ const frag=document.createDocumentFragment();
+ for(const i of items){
+  const t=el('div','',{className:'tile'}),acts=el('div','',{className:'col-act'});
+  const ctrl=(txt,label,fn)=>el('button',txt,{type:'button',className:'ctrl',title:label,ariaLabel:`${label}: ${i.text}`,onclick:fn});
+  const minus=ctrl('−','Odejmij',()=>change(i,-1)),cnt=el('span','0',{className:'cnt'});
+  acts.append(ctrl('Info','Szczegóły i riposty',()=>info(i)));
+   acts.append(minus,cnt,ctrl('+','Dodaj',()=>change(i,1)));
+  t.append(
+   (()=>{
+    const box=el('div','',{className:'main'});
+    box.append(el('button',i.text,{type:'button',className:'say',onclick:()=>{if(!i.n)change(i,1)}}),
+     el('span',i.cat,{className:'form'}));
+    return box;
+   })(),
+   acts
+  );
+  rows.set(i,{t,minus,cnt});frag.append(t);
+ }
+ $('list').replaceChildren(frag,emptyMsg);
+ update();
+}
+function update(){
+ const s=stats(),q=norm(query.trim());
+ $('rank').textContent=`Status: ${s.rank}`;
+ $('bar').max=CONFIG.ranks[CONFIG.ranks.length-1][0];
+ $('bar').value=s.total;
+ $('score').textContent=`Trafienia: ${s.total} | Asertywność: ${s.assertive} | Punkty: ${s.points}`;
+ tabs.get('hits').textContent=`Trafione (${s.hitCount})`;
+ tabs.forEach((b,k)=>{b.classList.toggle('on',k===filter);b.setAttribute('aria-pressed',k===filter)});
+ let shown=0;
+ rows.forEach(({t,minus,cnt},i)=>{
+  const n=i.n,ok=(filter==='all'||(filter==='hits'?n>0:i.cat===filter))&&(!q||i.key.includes(q));
+  t.hidden=!ok;shown+=ok;
+  t.classList.toggle('hit',n>0);minus.disabled=!n;cnt.textContent=n;
+ });
+ emptyMsg.hidden=shown>0;
+}
+
+function change(i,d,isUndo=false){
+ const n=Math.max(0,i.n+d);
+ if(n)state.hits[i.text]=n;else delete state.hits[i.text];
+ save();update();
+ if(d>0){
+  navigator.vibrate?.(20);
+  toast(`+${CONFIG.points} pkt (${i.cat})`,()=>change(i,-1,true));
+ }else if(!isUndo){
+  toast('Zaktualizowano licznik');
+ }
+}
+
+let timer,undoFn=null;
+function toast(msg,onUndo=null){
+ $('toastMsg').textContent=msg;
+ undoFn=onUndo;
+ $('undoBtn').hidden=!onUndo;
+ const t=$('toast');t.classList.add('on');
+ clearTimeout(timer);
+ timer=setTimeout(()=>t.classList.remove('on'),onUndo?3000:1800);
+}
+$('undoBtn').onclick=()=>{if(undoFn){const fn=undoFn;undoFn=null;$('toast').classList.remove('on');fn()}};
+
+function info(i){
+ const d=$('info');
+ const labels=['Dyplomatycznie','Asertywnie','Zmiana tematu'];
+ d.replaceChildren(
+  el('h2',i.mech),
+  el('p',i.cat,{className:'form'}),
+  el('p',`${i.why.replace(/[.!?]?$/,m=>m||'.')} ${EXPL[i.mech][1]}`),
+  ...labels.flatMap((h,k)=>{
+   const btn=el('button','',{type:'button',className:`reply-btn r${k}`,onclick:()=>{
+    state.assertive++;save();update();d.close();
+    navigator.vibrate?.([15,25,15]);
+    toast(`+${CONFIG.assertBonus} pkt za asertywność`);
+   }});
+   btn.append(el('b',h),el('span',i.r[k]));
+   return[btn];
+  }),
+  el('button','Zamknij',{className:'ghost',style:'width:100%;min-height:38px',onclick:()=>d.close()})
+ );
+ d.showModal();
+}
+
+for(const d of document.querySelectorAll('dialog')){
+ d.addEventListener('click',e=>{
+  if(e.target!==d)return;
+  const r=d.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
+ });
+}
+
+/* ===== raport i Canvas ===== */
+const lines=s=>[
+ ['Ranga',s.rank],
+ ['Trafienia',`${s.total} (asertywne reakcje: ${s.assertive})`],
+ ['Punkty',`${s.points} pkt`],
+ ['Dominująca forma',s.cat?`${s.cat} (${s.pct}%)`:'Brak'],
+ ['Najczęstsze hasło',s.mvp?`"${s.mvp.text}" x${s.mvp.n}`:'Brak'],
+ ['Zalecenie',s.tip]
+];
+
+function wrap(x,text,max){
+ const out=[''];
+ for(const word of text.split(/\s+/)){
+  let line=out[out.length-1],next=line?line+' '+word:word;
+  if(x.measureText(next).width<=max){out[out.length-1]=next;continue}
+  if(line)out.push('');
+  for(const ch of word){
+   if(x.measureText(out[out.length-1]+ch).width>max)out.push('');
+   out[out.length-1]+=ch;
+  }
+ }
+ return out;
+}
+
+function draw(){
+ const W=360,H=660,S=3,c=document.createElement('canvas');
+ c.width=W*S;c.height=H*S;
+ const x=c.getContext('2d');x.scale(S,S);
+ x.fillStyle='#0f2a20';x.fillRect(0,0,W,H);
+ x.strokeStyle='#e5bd62';x.lineWidth=3;x.strokeRect(14,14,W-28,H-28);
+ x.textAlign='center';
+ x.fillStyle='#e5bd62';x.font='bold 22px Georgia,serif';x.fillText('Raport z Wigilii',W/2,54);
+ const s=stats(),data=lines(s);
+ const chartH=200,textArea=H-chartH-120;
+ let size=14,blocks,height;
+ do{
+  x.font=size+'px system-ui,-apple-system,sans-serif';
+  blocks=data.map(([h,v])=>[h,wrap(x,v,W-64)]);
+  height=blocks.reduce((a,b)=>a+(b[1].length+1)*size*1.28+8,0);
+ }while(height>textArea&&--size>10);
+ let y=84;
+ for(const [h,rows] of blocks){
+  x.font='bold '+size+'px Georgia,serif';x.fillStyle='#e5bd62';x.fillText(h,W/2,y);y+=size*1.28;
+  x.font=size+'px system-ui,-apple-system,sans-serif';x.fillStyle='#f8f1df';
+  rows.forEach(r=>{x.fillText(r,W/2,y);y+=size*1.28});
+  y+=8;
+ }
+ /* wykres procentowy kategorii */
+ const cy=Math.max(y+10,H-chartH-44);
+ x.strokeStyle='#e5bd6244';x.lineWidth=1;x.beginPath();x.moveTo(32,cy-12);x.lineTo(W-32,cy-12);x.stroke();
+ x.textAlign='center';x.fillStyle='#e5bd62';x.font='bold 12px Georgia,serif';
+ x.fillText('Rozkład form',W/2,cy+4);
+ let by=cy+22;
+ const barX=32,barW=W-64;
+ for(const row of s.breakdown){
+  x.textAlign='left';x.fillStyle='#f8f1df';x.font='11px system-ui,sans-serif';
+  x.fillText(row.name,barX,by);
+  x.textAlign='right';x.fillStyle='#e5bd62';
+  x.fillText(`${row.pct}% (${row.count})`,barX+barW,by);
+  by+=4;
+  x.fillStyle='#173a2d';x.fillRect(barX,by,barW,6);
+  if(row.pct>0){
+   x.fillStyle='#e5bd62';x.fillRect(barX,by,Math.max(3,barW*(row.pct/100)),6);
+  }
+  by+=16;
+ }
+ x.textAlign='center';x.fillStyle='#a3b8ae';x.font='11px system-ui,sans-serif';
+ x.fillText('Wigilijne Bingo psychologiczne',W/2,H-24);
+ return c;
+}
+
+/* ===== zdarzenia ===== */
+$('search').oninput=e=>{query=e.target.value;update()};
+let reportFile=null;
+$('sum').onclick=()=>{
+ const c=draw();
+ reportFile=null;$('share').disabled=true;
+ $('card').src=c.toDataURL('image/png');
+ c.toBlob(b=>{if(b)reportFile=new File([b],'raport-wigilia.png',{type:'image/png'});$('share').disabled=false},'image/png');
+ $('copy').textContent='Kopiuj tekst';$('report').showModal();
+};
+$('share').onclick=async()=>{
+ if(reportFile&&navigator.canShare?.({files:[reportFile]})){
+  try{await navigator.share({files:[reportFile],title:'Raport z Wigilii'});return}
+  catch(e){if(e.name==='AbortError')return}
+ }
+ el('a','',{href:$('card').src,download:'raport-wigilia.png'}).click();
+};
+$('copy').onclick=async()=>{
+ const text='Raport z Wigilii\n'+lines(stats()).map(l=>l.join(': ')).join('\n');
+ try{await navigator.clipboard.writeText(text)}
+ catch(e){const a=el('textarea','',{value:text});$('report').append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)return $('copy').textContent='Błąd kopiowania'}
+ $('copy').textContent='Skopiowano';
+};
+
+$('exportJson').onclick=()=>{
+ const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ el('a','',{href:url,download:'wigilijne-bingo-stan.json'}).click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ toast('Wyeksportowano plik JSON');
+};
+$('importJson').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{
+ const file=e.target.files?.[0];
+ if(!file)return;
+ try{
+  const parsed=JSON.parse(await file.text());
+  if(!isObj(parsed)||!isObj(parsed.hits))throw new Error('bad format');
+  state=sanitize(parsed);
+  save();filter='all';query='';$('search').value='';renderList();
+  toast('Zaimportowano stan');
+ }catch(err){
+  toast('Błąd: nieprawidłowy plik JSON');
+ }
+ e.target.value='';
+};
+
+let armed;
+$('reset').onclick=e=>{
+ const b=e.target;
+ if(!armed){b.textContent='Potwierdź reset';armed=setTimeout(()=>{armed=0;b.textContent='Resetuj dane'},3000);return}
+ clearTimeout(armed);armed=0;b.textContent='Resetuj dane';state=fresh();save();filter='all';query='';$('search').value='';renderList();toast('Zresetowano dane');
+};
+
+function disguise(on){
+ if(on)savedScroll=window.scrollY;
+ $('app').hidden=$('toast').hidden=on;
+ $('recipe').hidden=!on;
+ document.title=on?'Barszcz czerwony: przepis':'Wigilijne Bingo psychologiczne';
+ window.scrollTo(0,on?0:savedScroll);
+}
+$('panic').onclick=()=>disguise(true);
+$('title').ondblclick=()=>disguise(true);
+$('back').onclick=()=>disguise(false);
+
+renderList();
+</script>
+</body>
+</html>
